@@ -1,0 +1,16 @@
+
+# Ignore local database credentials
+kiemtra.php
+
+# Ignore environment files
+.env
+.env.*
+
+# Ignore logs and temporary files
+*.log
+.DS_Store
+Thumbs.db
+
+# Ignore editor settings
+.vscode/
+.idea/
