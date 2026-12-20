@@ -1,0 +1,2581 @@
+/* ==========================================================================
+   HỆ THỐNG TIẾP NHẬN & THEO DÕI HỒ SƠ MẦM NON BẰNG MÃ QR
+   Tone chủ đạo: Xanh da trời (Sky Blue) & Trắng
+   ========================================================================== */
+
+:root {
+  /* Bảng màu chính */
+  --sky-50:  #f0f9ff;
+  --sky-100: #e0f2fe;
+  --sky-200: #bae6fd;
+  --sky-300: #7dd3fc;
+  --sky-400: #38bdf8;
+  --sky-500: #0ea5e9; /* Màu nhấn chủ đạo */
+  --sky-600: #0284c7; /* Màu nút chính / Hover */
+  --sky-700: #0369a1; /* Màu tiêu đề đậm */
+
+  /* Màu trung tính */
+  --bg-body: #f4f9fd;
+  --bg-card: #ffffff;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --border-color: #dbeafe;
+
+  /* Màu trạng thái nghiệp vụ */
+  --status-new-bg: #e0f2fe;
+  --status-new-text: #0369a1;
+  --status-proc-bg: #dbeafe;
+  --status-proc-text: #1d4ed8;
+  --status-supp-bg: #fef3c7;
+  --status-supp-text: #b45309;
+  --status-done-bg: #dcfce7;
+  --status-done-text: #15803d;
+  --status-danger-bg: #fee2e2;
+  --status-danger-text: #b91c1c;
+
+  /* Bo góc & đổ bóng mềm */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 2px 6px rgba(14, 165, 233, 0.08);
+  --shadow-md: 0 6px 20px rgba(2, 132, 199, 0.10);
+  --transition: all 0.2s ease-in-out;
+}
+
+/* Thiết lập nền & font chữ chung */
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--sky-700);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: var(--sky-600);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+a:hover {
+  color: var(--sky-700);
+}
+
+/* Thanh điều hướng (Navbar / Header) */
+.navbar, .topbar, .app-header {
+  background: linear-gradient(135deg, var(--sky-600) 0%, var(--sky-500) 100%) !important;
+  box-shadow: 0 3px 12px rgba(2, 132, 199, 0.2);
+  border: none;
+}
+
+.navbar .navbar-brand,
+.navbar .nav-link,
+.topbar a {
+  color: #ffffff !important;
+  font-weight: 500;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: var(--sky-100) !important;
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-sm);
+}
+
+/* Khung chứa nội dung (Card / Panel / Box) */
+.card, .panel, .box, .content-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  margin-bottom: 1.25rem;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.card-header {
+  background-color: var(--sky-50);
+  border-bottom: 1px solid var(--border-color);
+  color: var(--sky-700);
+  font-weight: 600;
+  border-radius: var(--radius-md) var(--radius-md) 0 0 !important;
+  padding: 0.9rem 1.25rem;
+}
+
+.card-body {
+  padding: 1.25rem;
+}
+
+/* Thẻ thống kê (Dashboard Stat Cards) */
+.stat-card {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-left: 5px solid var(--sky-500);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-card.warning { border-left-color: #f59e0b; }
+.stat-card.success { border-left-color: #10b981; }
+.stat-card.danger  { border-left-color: #ef4444; }
+
+.stat-card .stat-title {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.stat-card .stat-value {
+  color: var(--sky-700);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Nút bấm (Buttons) */
+.btn {
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  padding: 0.5rem 1.1rem;
+  transition: var(--transition);
+}
+
+.btn-primary {
+  background-color: var(--sky-500);
+  border-color: var(--sky-500);
+  color: #ffffff;
+}
+
+.btn-primary:hover, .btn-primary:focus {
+  background-color: var(--sky-600);
+  border-color: var(--sky-600);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(14, 165, 233, 0.25);
+}
+
+.btn-outline-primary {
+  color: var(--sky-600);
+  border-color: var(--sky-500);
+  background-color: transparent;
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--sky-500);
+  border-color: var(--sky-500);
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background-color: #e2e8f0;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+.btn-secondary:hover {
+  background-color: #cbd5e1;
+  color: #1e293b;
+}
+
+/* Bảng dữ liệu (Tables) */
+.table-responsive {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background-color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.table {
+  margin-bottom: 0;
+  color: var(--text-main);
+}
+
+.table thead th {
+  background-color: var(--sky-50);
+  color: var(--sky-700);
+  font-weight: 600;
+  border-bottom: 2px solid var(--sky-200);
+  padding: 0.85rem 1rem;
+  white-space: nowrap;
+}
+
+.table tbody td {
+  padding: 0.85rem 1rem;
+  vertical-align: middle;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.table-hover tbody tr:hover {
+  background-color: var(--sky-50);
+}
+
+/* Form nhập liệu */
+.form-label {
+  font-weight: 500;
+  color: #334155;
+  margin-bottom: 0.35rem;
+}
+
+.form-control, .form-select {
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.85rem;
+  color: var(--text-main);
+  transition: var(--transition);
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--sky-400);
+  box-shadow: 0 0 0 0.2rem rgba(56, 189, 248, 0.25);
+  outline: none;
+}
+
+/* Nhãn trạng thái hồ sơ (Status Badges) */
+.badge-status, .badge {
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.status-new        { background-color: var(--status-new-bg);    color: var(--status-new-text); }
+.status-processing { background-color: var(--status-proc-bg);   color: var(--status-proc-text); }
+.status-supplement { background-color: var(--status-supp-bg);   color: var(--status-supp-text); }
+.status-completed  { background-color: var(--status-done-bg);   color: var(--status-done-text); }
+.status-returned   { background-color: var(--status-done-bg);   color: var(--status-done-text); }
+.status-overdue    { background-color: var(--status-danger-bg); color: var(--status-danger-text); }
+
+/* Trang Đăng nhập (Login Wrapper) */
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--sky-100) 0%, #ffffff 50%, var(--sky-50) 100%);
+  padding: 1.5rem;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 2rem;
+}
+
+/* Khu vực hiển thị Mã QR & Tra cứu */
+.qr-box {
+  background: #ffffff;
+  border: 2px dashed var(--sky-300);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  text-align: center;
+  display: inline-block;
+}
+
+.qr-box img, .qr-box canvas {
+  max-width: 220px;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+
+/* Timeline Lịch sử xử lý hồ sơ */
+.timeline {
+  position: relative;
+  padding-left: 1.75rem;
+  border-left: 2px solid var(--sky-200);
+  margin: 1rem 0;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 1.25rem;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -2.18rem;
+  top: 0.3rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--sky-500);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 2px var(--sky-200);
+}
+
+.timeline-time {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Thông báo (Alerts) */
+.alert {
+  border-radius: var(--radius-sm);
+  border: none;
+}
+.alert-success { background-color: var(--status-done-bg); color: var(--status-done-text); }
+.alert-warning { background-color: var(--status-supp-bg); color: var(--status-supp-text); }
+.alert-danger  { background-color: var(--status-danger-bg); color: var(--status-danger-text); }
+.alert-info    { background-color: var(--sky-100); color: var(--sky-700); }
+
+/* Chân trang (Footer) */
+footer, .app-footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  padding: 1.25rem 0;
+  margin-top: 2rem;
+  border-top: 1px solid var(--border-color);
+  background-color: #ffffff;
+}
+
+/* ==========================================================================
+   TRANG ĐĂNG NHẬP (login-form.php)
+   ========================================================================== */
+
+/* Nền loang đều toàn trang */
+html,
+body.login-page {
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+  background: radial-gradient(circle at top left, #e0f2fe 0%, #f0f9ff 45%, #ffffff 100%) fixed;
+  background-color: #f0f9ff;
+}
+
+/* Khung căn giữa không tự vẽ nền/viền riêng */
+.login-wrapper {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: transparent;
+  box-shadow: none;
+  border: none;
+}
+
+/* Thẻ form trắng nổi bật ở chính giữa */
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  border: 1px solid #bae6fd;
+  border-top: 5px solid #0ea5e9;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(2, 132, 199, 0.12);
+  padding: 2.25rem 2rem;
+}
+
+
+/* Tiêu đề ĐĂNG NHẬP HỆ THỐNG */
+.login-card h1,
+.login-card h2,
+.login-card h3 {
+  text-align: center;
+  color: var(--sky-700);
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 1.75rem;
+  letter-spacing: 0.02em;
+}
+
+/* Nhãn Tên đăng nhập / Mật khẩu */
+.login-card label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: #334155;
+  margin-bottom: 0.4rem;
+}
+
+/* Ô nhập liệu */
+.login-card input[type="text"],
+.login-card input[type="password"],
+.login-card input[type="email"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  color: var(--text-main);
+  background-color: #f8fafc;
+  transition: var(--transition);
+  margin-bottom: 1rem;
+}
+
+.login-card input:focus {
+  outline: none;
+  background-color: #ffffff;
+  border-color: var(--sky-500);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+}
+
+/* Hàng chứa ô Mật khẩu + nút con mắt */
+.password-field {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.password-field input {
+  flex: 1;
+  margin-bottom: 0 !important;
+}
+
+.password-field button,
+.password-field .toggle-password {
+  padding: 0 0.9rem;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius-sm);
+  background-color: var(--sky-50);
+  color: var(--sky-700);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.password-field button:hover,
+.password-field .toggle-password:hover {
+  background-color: var(--sky-100);
+  border-color: var(--sky-400);
+}
+
+/* Link Quên mật khẩu? */
+.login-card a {
+  display: inline-block;
+  font-size: 0.9rem;
+  color: var(--sky-600);
+  text-decoration: none;
+  margin: 0.5rem 0 1.25rem;
+  transition: var(--transition);
+}
+
+.login-card a:hover {
+  color: var(--sky-700);
+  text-decoration: underline;
+}
+
+/* Nút Đăng nhập */
+.login-card button[type="submit"],
+.login-card input[type="submit"] {
+  width: 100%;
+  padding: 0.72rem 1rem;
+  background: linear-gradient(135deg, var(--sky-500) 0%, var(--sky-600) 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+}
+
+.login-card button[type="submit"]:hover,
+.login-card input[type="submit"]:hover {
+  background: linear-gradient(135deg, var(--sky-600) 0%, var(--sky-700) 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.32);
+}
+
+.login-card p {
+  margin: 0 0 0.4rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: #334155;
+}
+
+/* Link quay lại trang đăng nhập trên trang Quên mật khẩu */
+.login-card .auth-back-link {
+  margin-top: 1rem;
+  margin-bottom: 0;
+  text-align: center;
+  font-weight: 500;
+}
+
+.login-card .auth-back-link a {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+/* Đổi chữ tiêu đề trên thanh header/navbar sang màu trắng */
+.navbar h1,
+.navbar h2,
+.navbar h3,
+.navbar h4,
+.navbar h5,
+.navbar h6,
+.topbar h1,
+.topbar h2,
+.topbar h3,
+.topbar h4,
+.topbar h5,
+.topbar h6,
+.app-header h1,
+.app-header h2,
+.app-header h3,
+.app-header h4,
+.app-header h5,
+.app-header h6,
+header h1,
+header h2,
+header h3,
+header h4,
+header h5,
+header h6 {
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   FORM NGHIỆP VỤ: CHUYỂN PHÒNG BAN, CẬP NHẬT TRẠNG THÁI, PHÂN CÔNG
+   ========================================================================== */
+
+body:not(.login-page) .box {
+  max-width: 600px !important;
+  margin: 2rem auto !important;
+  background: #ffffff !important;
+  border: 1px solid var(--border-color, #bae6fd) !important;
+  border-top: 4px solid var(--sky-500, #0ea5e9) !important;
+  border-radius: 14px !important;
+  padding: 1.75rem 2rem !important;
+  box-shadow: 0 10px 25px rgba(2, 132, 199, 0.1) !important;
+}
+
+.box h2 {
+  margin-top: 0;
+  margin-bottom: 1.1rem;
+  color: var(--sky-700, #0369a1);
+  font-size: 1.35rem;
+  border-bottom: 1px solid var(--sky-100, #e0f2fe);
+  padding-bottom: 0.6rem;
+}
+
+.box .case-meta-box {
+  background-color: var(--sky-50, #f0f9ff);
+  border: 1px solid var(--sky-100, #e0f2fe);
+  border-left: 4px solid var(--sky-500, #0ea5e9);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.box .case-meta-box p,
+.box > p:not(.error) {
+  margin: 0.35rem 0;
+  font-size: 0.94rem;
+  color: #1e293b;
+}
+
+.box form label {
+  display: block;
+  margin-top: 0.85rem;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: #334155;
+}
+
+.box form select,
+.box form textarea {
+  width: 100% !important;
+  box-sizing: border-box;
+  margin-top: 0 !important;
+  padding: 0.65rem 0.85rem !important;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #f8fafc;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.box form textarea {
+  min-height: 105px;
+  resize: vertical;
+}
+
+.box form select:focus,
+.box form textarea:focus {
+  outline: none;
+  background-color: #ffffff;
+  border-color: var(--sky-500, #0ea5e9);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
+}
+
+.box form button[type="submit"] {
+  width: 100% !important;
+  margin-top: 1.25rem !important;
+  padding: 0.72rem 1rem !important;
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 8px !important;
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.22);
+  transition: all 0.2s ease;
+}
+
+.box form button[type="submit"]:hover {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+  transform: translateY(-1px);
+}
+
+.box .error {
+  color: #b91c1c !important;
+  background-color: #fee2e2;
+  border-left: 4px solid #ef4444;
+  padding: 0.65rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.box a[href*="case-detail"] {
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: #0284c7;
+  font-weight: 500;
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+
+.box a[href*="case-detail"]:hover {
+  color: #0369a1;
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   CSS THỐNG NHẤT: QUẢN LÝ TÀI KHOẢN, PHÒNG BAN, LOẠI HỒ SƠ
+   ========================================================================== */
+
+.crud-admin-page {
+  background: #ffffff;
+  border: 1px solid #bae6fd;
+  border-radius: 14px;
+  padding: 1.5rem 1.75rem;
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.08);
+  overflow-x: auto;
+}
+
+.crud-admin-page h1,
+.crud-admin-page h2 {
+  margin: 0 0 0.4rem;
+  color: #0284c7;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.crud-admin-page > p {
+  margin: 0 0 1.15rem;
+  color: #475569;
+  font-size: 0.94rem;
+}
+
+/* Nút thêm mới (+ Thêm tài khoản / + Thêm phòng ban / + Thêm loại hồ sơ) */
+.crud-admin-page a[href*="create"],
+.crud-admin-page a[href*="add"],
+.crud-admin-page .btn-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.55rem 1.05rem;
+  margin-bottom: 1.15rem;
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+  color: #ffffff !important;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  border-radius: 8px;
+  border: none;
+  box-shadow: 0 4px 10px rgba(2, 132, 199, 0.22);
+  transition: all 0.2s ease;
+}
+
+.crud-admin-page a[href*="create"]:hover,
+.crud-admin-page a[href*="add"]:hover,
+.crud-admin-page .btn-add:hover {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  transform: translateY(-1px);
+}
+
+/* Bảng dữ liệu sáng, có đường kẻ mảnh xanh nhạt, dễ đọc */
+.crud-admin-page table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 0.9rem;
+}
+
+.crud-admin-page thead th {
+  background-color: #e0f2fe !important;
+  color: #0369a1 !important;
+  font-weight: 700;
+  text-align: left;
+  padding: 0.75rem 0.85rem;
+  border-bottom: 1px solid #bae6fd;
+  border-right: 1px solid #d0e8f8;
+  line-height: 1.35;
+}
+
+.crud-admin-page thead th:last-child {
+  border-right: none;
+  text-align: center;
+}
+
+.crud-admin-page tbody td {
+  padding: 0.72rem 0.85rem;
+  border-bottom: 1px solid #e2e8f0;
+  border-right: 1px solid #f1f5f9;
+  color: #1e293b;
+  vertical-align: middle;
+  line-height: 1.45;
+}
+
+.crud-admin-page tbody td:last-child {
+  border-right: none;
+}
+
+.crud-admin-page tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.crud-admin-page tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+.crud-admin-page tbody tr:hover {
+  background-color: #f0f9ff;
+}
+
+/* Cột thao tác: các link & nút tách biệt, đẹp mắt */
+.crud-admin-page tbody td:last-child {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.crud-admin-page tbody td:last-child a {
+  display: inline-block;
+  padding: 0.28rem 0.55rem;
+  margin: 0.15rem 0.2rem;
+  border-radius: 6px;
+  background-color: #f0f9ff;
+  border: 1px solid #bae6fd;
+  color: #0284c7 !important;
+  font-size: 0.83rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: all 0.15s ease;
+}
+
+.crud-admin-page tbody td:last-child a:hover {
+  background-color: #0284c7;
+  border-color: #0284c7;
+  color: #ffffff !important;
+}
+
+.crud-admin-page tbody td:last-child form {
+  display: inline-block;
+  margin: 0.15rem 0.2rem;
+}
+
+.crud-admin-page tbody td:last-child button {
+  padding: 0.28rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #fca5a5;
+  background-color: #fef2f2;
+  color: #b91c1c;
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.crud-admin-page tbody td:last-child button:hover {
+  background-color: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+}
+
+/* Ép nút "+ Thêm..." (dù là <a> hay <button>, bất kể tên href) thành nút xanh đẹp */
+.crud-admin-page > a,
+.crud-admin-page > button,
+.crud-admin-page > div > a,
+.crud-admin-page > div > button,
+.crud-admin-page a[href*="create"],
+.crud-admin-page a[href*="add"],
+.crud-admin-page a[href*="new"],
+.crud-admin-page a[href*="insert"],
+.crud-admin-page button.btn-add,
+.crud-admin-page .btn-add {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.35rem !important;
+  padding: 0.55rem 1.05rem !important;
+  margin-top: 0.25rem !important;
+  margin-bottom: 1.15rem !important;
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
+  color: #ffffff !important;
+  font-size: 0.92rem !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  border-radius: 8px !important;
+  border: none !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 10px rgba(2, 132, 199, 0.22) !important;
+  transition: all 0.2s ease !important;
+}
+
+.crud-admin-page > a:hover,
+.crud-admin-page > button:hover,
+.crud-admin-page > div > a:hover,
+.crud-admin-page > div > button:hover,
+.crud-admin-page a[href*="create"]:hover,
+.crud-admin-page a[href*="add"]:hover,
+.crud-admin-page a[href*="new"]:hover,
+.crud-admin-page a[href*="insert"]:hover,
+.crud-admin-page button.btn-add:hover,
+.crud-admin-page .btn-add:hover {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Giữ cột Trạng thái gọn đẹp*/
+.crud-admin-page tbody td:nth-last-child(2) {
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   TRANG ĐỔI MẬT KHẨU CÁ NHÂN (đồng bộ phong cách trang đăng nhập)
+   ========================================================================== */
+
+.change-pass-card {
+  width: 100%;
+  max-width: 440px;
+  margin: 1.5rem auto;
+  background: #ffffff !important;
+  border: 1px solid #bae6fd !important;
+  border-top: 5px solid #0ea5e9 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 12px 32px rgba(2, 132, 199, 0.12) !important;
+  padding: 2rem 1.85rem !important;
+}
+
+.change-pass-card h2 {
+  text-align: center;
+  color: #0369a1;
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 0 0 1.25rem;
+}
+
+.change-pass-card .account-info {
+  background-color: #f0f9ff;
+  border: 1px solid #e0f2fe;
+  border-left: 4px solid #0ea5e9;
+  border-radius: 8px;
+  padding: 0.6rem 0.85rem;
+  margin: 0 0 1rem;
+  font-size: 0.92rem;
+  color: #1e293b;
+}
+
+.change-pass-card form label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: #334155;
+  margin: 0.85rem 0 0.4rem;
+}
+
+.change-pass-card .password-field {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.change-pass-card .password-field input[type="password"],
+.change-pass-card .password-field input[type="text"] {
+  flex: 1;
+  box-sizing: border-box;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #0f172a;
+  background-color: #f8fafc;
+  transition: all 0.2s ease;
+}
+
+.change-pass-card .password-field input:focus {
+  outline: none;
+  background-color: #ffffff;
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+}
+
+.change-pass-card .password-field button {
+  padding: 0 0.85rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #f0f9ff;
+  color: #0369a1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.change-pass-card .password-field button:hover {
+  background-color: #e0f2fe;
+  border-color: #38bdf8;
+}
+
+.change-pass-card form button[type="submit"] {
+  width: 100%;
+  margin-top: 1.35rem;
+  padding: 0.72rem 1rem;
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+  transition: all 0.2s ease;
+}
+
+.change-pass-card form button[type="submit"]:hover {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  transform: translateY(-1px);
+}
+
+.change-pass-card .auth-back-link {
+  margin-top: 1rem;
+  margin-bottom: 0;
+  text-align: center;
+}
+
+.change-pass-card .auth-back-link a {
+  color: #0284c7;
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.change-pass-card .auth-back-link a:hover {
+  color: #0369a1;
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   TRANG QUẢN LÝ HỒ SƠ NHẬP HỌC (cases.php)
+   ========================================================================== */
+
+.cases-page-container {
+  background: #ffffff;
+  border: 1px solid #bae6fd;
+  border-radius: 14px;
+  padding: 1.5rem 1.75rem;
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.08);
+  overflow-x: auto;
+}
+
+.cases-page-container h1,
+.cases-page-container h2 {
+  margin: 0 0 1.15rem;
+  color: #0284c7;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* Bảng danh sách hồ sơ 11 cột */
+.cases-page-container table {
+  width: 100%;
+  min-width: 1080px; /* giữ các cột đủ rộng để không bẻ chữ lắt nhắt */
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 0.86rem;
+}
+
+.cases-page-container thead th {
+  background-color: #e0f2fe !important;
+  color: #0369a1 !important;
+  font-weight: 700;
+  text-align: left;
+  padding: 0.68rem 0.65rem;
+  border-bottom: 1px solid #bae6fd;
+  border-right: 1px solid #d0e8f8;
+  white-space: nowrap;
+}
+
+.cases-page-container thead th:first-child,
+.cases-page-container thead th:last-child {
+  text-align: center;
+}
+
+.cases-page-container tbody td {
+  padding: 0.62rem 0.65rem;
+  border-bottom: 1px solid #e2e8f0;
+  border-right: 1px solid #f1f5f9;
+  color: #1e293b;
+  vertical-align: middle;
+  line-height: 1.38;
+}
+
+.cases-page-container tbody td:first-child {
+  text-align: center;
+  font-weight: 600;
+  color: #475569;
+  width: 46px;
+}
+
+.cases-page-container tbody td:last-child {
+  text-align: center;
+  white-space: nowrap;
+  border-right: none;
+}
+
+.cases-page-container tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.cases-page-container tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+.cases-page-container tbody tr:hover {
+  background-color: #f0f9ff;
+}
+
+/* Mã hồ sơ & Số điện thoại giữ gọn trên 1 dòng */
+.cases-page-container tbody td:nth-child(2),
+.cases-page-container tbody td:nth-child(5) {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.cases-page-container tbody td:nth-child(2) {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+/* Ngày tiếp nhận & Hạn xử lý giữ ngày/giờ gọn */
+.cases-page-container tbody td:nth-child(7),
+.cases-page-container tbody td:nth-child(8) {
+  white-space: nowrap;
+  font-size: 0.83rem;
+  color: #334155;
+}
+
+/* Cột Trạng thái (cột thứ 9) dạng pill nhẹ */
+.cases-page-container tbody td:nth-child(9) {
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: #0369a1;
+}
+
+/* Nút "Chi tiết" ở cột Thao tác */
+.cases-page-container tbody td:last-child a {
+  display: inline-block;
+  padding: 0.28rem 0.65rem;
+  border-radius: 6px;
+  background-color: #e0f2fe;
+  border: 1px solid #7dd3fc;
+  color: #0369a1 !important;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: all 0.15s ease;
+}
+
+.cases-page-container tbody td:last-child a:hover {
+  background-color: #0284c7;
+  border-color: #0284c7;
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   1. TRANG CHI TIẾT HỒ SƠ NHẬP HỌC (case-detail.php)
+   ========================================================================== */
+.case-detail-page {
+  background: #ffffff;
+  border: 1px solid #bae6fd;
+  border-radius: 14px;
+  padding: 1.75rem 2rem;
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.08);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.case-detail-page h1,
+.case-detail-page h2 {
+  color: #0284c7;
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+}
+
+/* Tiêu đề từng mục A, B, C, D, E */
+.case-detail-page h3,
+.case-detail-page .section-title {
+  color: #0369a1;
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 0.45rem 0.85rem;
+  margin: 1.5rem 0 0.85rem;
+  background-color: #f0f9ff;
+  border-left: 4px solid #0ea5e9;
+  border-radius: 0 8px 8px 0;
+}
+
+/* Ô thông tin dạng lưới 2 cột sáng rõ */
+.case-detail-page .info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1rem;
+}
+
+.case-detail-page .info-item {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.65rem 0.9rem;
+}
+
+.case-detail-page .info-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 0.2rem;
+}
+
+.case-detail-page .info-value {
+  font-size: 0.94rem;
+  color: #0f172a;
+}
+
+/* Khung đường dẫn tra cứu & mã QR */
+.case-detail-page .track-box,
+.case-detail-page .qr-box {
+  background-color: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  margin: 1.25rem 0;
+}
+
+.case-detail-page .track-box input[type="text"] {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.88rem;
+  background: #ffffff;
+}
+
+/* Nút "In phiếu hẹn", "Sao chép đường dẫn" & link thao tác */
+.case-detail-page button,
+.case-detail-page .action-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid #7dd3fc;
+  background-color: #e0f2fe;
+  color: #0369a1 !important;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.case-detail-page button:hover,
+.case-detail-page .action-links a:hover {
+  background-color: #0284c7;
+  border-color: #0284c7;
+  color: #ffffff !important;
+}
+
+/* Bảng lịch sử tiếp nhận & xử lý */
+.case-detail-page table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 0.88rem;
+  margin-top: 0.75rem;
+}
+
+.case-detail-page thead th {
+  background-color: #e0f2fe;
+  color: #0369a1;
+  font-weight: 700;
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid #bae6fd;
+  text-align: left;
+}
+
+.case-detail-page tbody td {
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+
+.case-detail-page tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.case-detail-page .btn-back {
+  display: inline-block;
+  margin-top: 1.15rem;
+  padding: 0.5rem 1rem;
+  background-color: #f1f5f9;
+  color: #334155 !important;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+
+.case-detail-page .btn-back:hover {
+  background-color: #e2e8f0;
+}
+
+@media (max-width: 768px) {
+  .case-detail-page .info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   2. DANH SÁCH THÔNG TIN PHỤ HUYNH & TRẺ (dùng chung với .crud-admin-page)
+   ========================================================================== */
+/* Bảng Danh sách trẻ (nhiều cột -> đặt min-width để không bẻ chữ) */
+.students-table-page table {
+  min-width: 1180px;
+}
+
+.students-table-page tbody td,
+.students-table-page thead th {
+  white-space: nowrap;
+}
+
+/* Giữ cột tình trạng sức khỏe & địa chỉ có thể xuống dòng nhẹ khi dài */
+.students-table-page tbody td:nth-child(7),
+.students-table-page tbody td:nth-child(9),
+.students-table-page tbody td:nth-child(10) {
+  white-space: normal;
+  min-width: 140px;
+}
+
+/* Badge xanh nhẹ cho chữ "Đang hoạt động" ở trang phụ huynh */
+.crud-admin-page .status-active {
+  display: inline-block;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background-color: #dcfce7;
+  color: #166534;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   3. TRANG TIẾP NHẬN HỒ SƠ ĐĂNG KÝ NHẬP HỌC
+   ========================================================================== */
+.intake-page-card {
+  background: #ffffff;
+  border: 1px solid #bae6fd;
+  border-top: 5px solid #0ea5e9;
+  border-radius: 14px;
+  padding: 1.75rem 2rem;
+  max-width: 820px;
+  margin: 0 auto;
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.08);
+}
+
+.intake-page-card h1,
+.intake-page-card h2 {
+  color: #0284c7;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0 0 1.25rem;
+}
+
+/* Các khối 1, 2, 3 */
+.intake-page-card .intake-section,
+.intake-page-card fieldset {
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #0ea5e9;
+  border-radius: 10px;
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 1.15rem;
+}
+
+.intake-page-card .intake-section h3,
+.intake-page-card legend {
+  color: #0369a1;
+  font-size: 1.02rem;
+  font-weight: 700;
+  margin: 0 0 0.75rem;
+}
+
+/* Khối hồ sơ đã có */
+.intake-page-card .existing-case-box {
+  background: #ffffff;
+  border: 1px solid #bae6fd;
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  margin-top: 0.65rem;
+}
+
+.intake-page-card label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: #334155;
+  margin: 0.75rem 0 0.35rem;
+}
+
+.intake-page-card select,
+.intake-page-card textarea,
+.intake-page-card input[type="text"],
+.intake-page-card input[type="date"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 0.94rem;
+  transition: all 0.2s ease;
+}
+
+.intake-page-card select:focus,
+.intake-page-card textarea:focus,
+.intake-page-card input:focus {
+  outline: none;
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
+}
+
+/* Nút chính: Lưu và tiếp nhận hồ sơ */
+.intake-page-card button[type="submit"],
+.intake-page-card .btn-primary {
+  padding: 0.68rem 1.35rem;
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+  color: #ffffff !important;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.22);
+  transition: all 0.2s ease;
+}
+
+.intake-page-card button[type="submit"]:hover,
+.intake-page-card .btn-primary:hover {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  transform: translateY(-1px);
+}
+
+/* Nút phụ: Xem / bổ sung hồ sơ, Quay lại kiểm tra phụ huynh */
+.intake-page-card .btn-secondary {
+  display: inline-block;
+  padding: 0.62rem 1.15rem;
+  background-color: #f0f9ff;
+  color: #0369a1 !important;
+  border: 1px solid #bae6fd;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.intake-page-card .btn-secondary:hover {
+  background-color: #e0f2fe;
+  border-color: #7dd3fc;
+}
+
+/* ==========================================================================
+   FIX LỖI KHUNG, KHOẢNG CÁCH, CHECKBOX & NÚT TRÊN CÁC FORM / DANH MỤC
+   ========================================================================== */
+
+/* 1. Khối form thêm mới (inline hoặc trang riêng) có khoảng cách thoáng rõ */
+.crud-admin-page form,
+.form-card,
+.add-form-box {
+  background-color: #f8fafc;
+  border: 1px solid #bae6fd;
+  border-left: 4px solid #0ea5e9;
+  border-radius: 10px;
+  padding: 1.25rem 1.4rem;
+  margin-top: 0.75rem;
+  margin-bottom: 1.5rem; /* tách rõ khỏi bảng bên dưới */
+}
+
+.crud-admin-page form h3,
+.crud-admin-page form h4,
+.form-card h3,
+.form-card h4 {
+  margin-top: 0;
+  margin-bottom: 0.9rem;
+  color: #0369a1;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* 2. Label & input đồng đều, trừ checkbox label nằm ngang */
+.crud-admin-page form label:not(.checkbox-label):not(:has(input[type="checkbox"])),
+.intake-page-card label:not(.checkbox-label):not(:has(input[type="checkbox"])),
+.form-card label:not(.checkbox-label):not(:has(input[type="checkbox"])) {
+  display: block;
+  margin-top: 0.8rem;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: #334155;
+}
+
+.crud-admin-page form label:first-child {
+  margin-top: 0;
+}
+
+/* Fix ô checkbox + chữ "Thêm trẻ mới" nằm thẳng hàng ngang */
+label.checkbox-label,
+label:has(> input[type="checkbox"]),
+.checkbox-row {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  margin: 0.65rem 0 0.5rem !important;
+  font-weight: 600;
+  font-size: 0.93rem;
+  color: #1e293b;
+  cursor: pointer;
+}
+
+input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0 !important;
+  accent-color: #0284c7;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* 3. Input / select / textarea gọn đẹp */
+.crud-admin-page form input[type="text"],
+.crud-admin-page form input[type="email"],
+.crud-admin-page form input[type="password"],
+.crud-admin-page form input[type="number"],
+.crud-admin-page form input[type="date"],
+.crud-admin-page form select,
+.crud-admin-page form textarea,
+.form-card input,
+.form-card select,
+.form-card textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.58rem 0.8rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 0.93rem;
+  transition: all 0.2s ease;
+}
+
+.crud-admin-page form input:focus,
+.crud-admin-page form select:focus,
+.crud-admin-page form textarea:focus,
+.form-card input:focus,
+.form-card select:focus,
+.form-card textarea:focus {
+  outline: none;
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
+}
+
+/* Nút mắt hiện/ẩn mật khẩu trong form thêm tài khoản */
+.crud-admin-page form .password-field,
+.form-card .password-field {
+  display: flex;
+  align-items: stretch;
+  gap: 0.45rem;
+}
+
+.crud-admin-page form .password-field input,
+.form-card .password-field input {
+  flex: 1;
+}
+
+.crud-admin-page form .password-field button,
+.form-card .password-field button {
+  padding: 0 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #f0f9ff;
+  color: #0369a1;
+  cursor: pointer;
+}
+
+/* 4. Nút submit (Lưu phụ huynh, Tạo tài khoản, Lưu phòng ban, Lưu loại hồ sơ...) */
+.crud-admin-page form button[type="submit"],
+.form-card button[type="submit"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.1rem;
+  padding: 0.58rem 1.2rem;
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(2, 132, 199, 0.22);
+  transition: all 0.2s ease;
+}
+
+.crud-admin-page form button[type="submit"]:hover,
+.form-card button[type="submit"]:hover {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+  transform: translateY(-1px);
+}
+
+/* Link "Quay lại" nằm gọn cùng hàng/dưới nút lưu */
+.crud-admin-page form + a,
+.crud-admin-page form + p a,
+.form-card a[href*="index"],
+.form-card a[href*="users"],
+.form-card a[href*="departments"],
+.form-card a[href*="case-types"],
+.form-card a[href*="parents"],
+.form-card a[href*="students"] {
+  display: inline-block;
+  margin-left: 0.65rem;
+  margin-top: 0.5rem;
+  color: #0284c7;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.crud-admin-page form + a:hover,
+.crud-admin-page form + p a:hover {
+  text-decoration: underline;
+}
+
+/* 5. Giữ cột Mô tả & Trạng thái trên bảng Phòng ban / Loại hồ sơ không bị bóp hẹp */
+.crud-admin-page table {
+  min-width: 780px;
+}
+
+.crud-admin-page tbody td:nth-child(4) {
+  min-width: 190px;
+}
+
+/* ==========================================================================
+   CHỈ IN PHẦN PHIẾU HẸN KHI BẤM IN (window.print)
+   ========================================================================== */
+@media print {
+  /* Ẩn toàn bộ trang mặc định khi in */
+  body * {
+    visibility: hidden !important;
+  }
+
+  /* Chỉ hiển thị khối phiếu hẹn */
+  .appointment-slip-area,
+  .appointment-slip-area * {
+    visibility: visible !important;
+  }
+
+  /* Định vị lại khối phiếu hẹn ra đầu trang in, bỏ bóng & viền thừa */
+  .appointment-slip-area {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 16px 20px !important;
+    background: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Ẩn các nút bấm / link thao tác bên trong vùng in nếu có */
+  .appointment-slip-area button,
+  .appointment-slip-area .no-print,
+  .appointment-slip-area a[href*="case-"] {
+    display: none !important;
+  }
+}
+
+/* Tách khoảng cách giữa ô nhập số điện thoại, nút Kiểm tra phụ huynh và viền khung */
+.intake-page-card input[type="text"],
+.intake-page-card input[type="tel"] {
+  margin-bottom: 1rem !important;
+}
+
+.intake-page-card button[type="submit"],
+.intake-page-card .btn-primary {
+  margin-top: 0 !important;
+  margin-bottom: 0.75rem !important;
+}
+
+.intake-page-card {
+  padding-bottom: 2rem !important;
+}
+
+/* Reset .container bên trong trang tiếp nhận để không bị rule bảng/khung cũ đè */
+.intake-page-card .container {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+.intake-page-card .form-section {
+  background-color: #f8fafc !important;
+  border: 1px solid #bae6fd !important;
+  border-left: 4px solid #0ea5e9 !important;
+  border-radius: 10px !important;
+  padding: 1.25rem 1.4rem !important;
+  margin-bottom: 1.25rem !important;
+}
+
+.intake-page-card .form-section #phone {
+  display: block !important;
+  width: 100% !important;
+  margin-top: 0.35rem !important;
+  margin-bottom: 1.15rem !important;
+  padding: 0.65rem 0.85rem !important;
+  box-sizing: border-box !important;
+}
+
+.intake-page-card .form-section button[name="check_applicant"],
+.intake-page-card .form-section button[type="submit"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  margin-top: 0 !important;
+  margin-bottom: 0.25rem !important;
+  padding: 0.62rem 1.25rem !important;
+}
+
+/* ==========================================================================
+   ĐỒNG BỘ FORM CHỈNH SỬA PHÒNG BAN, LOẠI HỒ SƠ, TÀI KHOẢN & ĐỔI MẬT KHẨU
+   ========================================================================== */
+
+.edit-page-card,
+.crud-admin-page:has(form) {
+  background: #ffffff !important;
+  border: 1px solid #bae6fd !important;
+  border-top: 5px solid #0ea5e9 !important;
+  border-radius: 14px !important;
+  padding: 1.65rem 1.85rem !important;
+  max-width: 720px;
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.08) !important;
+}
+
+.edit-page-card h1,
+.edit-page-card h2,
+.crud-admin-page:has(form) h1,
+.crud-admin-page:has(form) h2 {
+  margin: 0 0 1rem !important;
+  color: #0284c7 !important;
+  font-size: 1.4rem !important;
+  font-weight: 700 !important;
+}
+
+/* Reset khung form bên trong để không bị lồng 2 lớp border */
+.edit-page-card form,
+.crud-admin-page:has(form) > form {
+  background: transparent !important;
+  border: none !important;
+  border-left: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0.5rem 0 0 !important;
+}
+
+/* Dòng thông tin text (Tài khoản: ..., Họ và tên: ...) trên trang đổi mật khẩu */
+.edit-page-card p,
+.crud-admin-page:has(form) > p {
+  margin: 0.45rem 0;
+  color: #1e293b;
+  font-size: 0.94rem;
+}
+
+/* Label & điều khiển nhập liệu đồng nhất */
+.edit-page-card label,
+.crud-admin-page:has(form) label {
+  display: block !important;
+  margin: 0.85rem 0 0.35rem !important;
+  font-weight: 600 !important;
+  font-size: 0.92rem !important;
+  color: #334155 !important;
+}
+
+.edit-page-card input[type="text"],
+.edit-page-card input[type="email"],
+.edit-page-card input[type="password"],
+.edit-page-card input[type="number"],
+.edit-page-card select,
+.edit-page-card textarea,
+.crud-admin-page:has(form) input[type="text"],
+.crud-admin-page:has(form) input[type="email"],
+.crud-admin-page:has(form) input[type="password"],
+.crud-admin-page:has(form) input[type="number"],
+.crud-admin-page:has(form) select,
+.crud-admin-page:has(form) textarea {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 0.6rem 0.85rem !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 8px !important;
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  font-family: inherit !important;
+  font-size: 0.93rem !important;
+  transition: all 0.2s ease !important;
+}
+
+/* Ô bị khóa / readonly (Mã phòng ban, Mã loại hồ sơ, Tên đăng nhập) */
+.edit-page-card input[readonly],
+.edit-page-card input:disabled,
+.crud-admin-page:has(form) input[readonly],
+.crud-admin-page:has(form) input:disabled {
+  background-color: #f1f5f9 !important;
+  color: #475569 !important;
+}
+
+.edit-page-card input:focus,
+.edit-page-card select:focus,
+.edit-page-card textarea:focus,
+.crud-admin-page:has(form) input:focus,
+.crud-admin-page:has(form) select:focus,
+.crud-admin-page:has(form) textarea:focus {
+  outline: none !important;
+  border-color: #0ea5e9 !important;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18) !important;
+}
+
+/* Nút submit chính: Lưu thay đổi / Cập nhật mật khẩu */
+.edit-page-card button[type="submit"],
+.edit-page-card input[type="submit"],
+.crud-admin-page:has(form) button[type="submit"],
+.crud-admin-page:has(form) input[type="submit"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-top: 1.25rem !important;
+  padding: 0.6rem 1.2rem !important;
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 8px !important;
+  font-size: 0.92rem !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  box-shadow: 0 3px 10px rgba(2, 132, 199, 0.22) !important;
+  transition: all 0.2s ease !important;
+}
+
+.edit-page-card button[type="submit"]:hover,
+.edit-page-card input[type="submit"]:hover,
+.crud-admin-page:has(form) button[type="submit"]:hover,
+.crud-admin-page:has(form) input[type="submit"]:hover {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Nút / link "Quay lại" đồng bộ xanh nhạt */
+.edit-page-card a[href*="index"],
+.edit-page-card a[href*="users"],
+.edit-page-card a[href*="departments"],
+.edit-page-card a[href*="case-types"],
+.edit-page-card button:not([type="submit"]),
+.crud-admin-page:has(form) a[href*="index"],
+.crud-admin-page:has(form) a[href*="users"],
+.crud-admin-page:has(form) a[href*="departments"],
+.crud-admin-page:has(form) a[href*="case-types"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  margin-left: 0.55rem !important;
+  padding: 0.56rem 1rem !important;
+  background-color: #f0f9ff !important;
+  color: #0369a1 !important;
+  border: 1px solid #bae6fd !important;
+  border-radius: 8px !important;
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+}
+
+.edit-page-card a:hover,
+.edit-page-card button:not([type="submit"]):hover,
+.crud-admin-page:has(form) a:hover {
+  background-color: #e0f2fe !important;
+  border-color: #7dd3fc !important;
+}
+
+/* ==========================================================================
+   TRANG TRA CỨU HỒ SƠ NHẬP HỌC (track.php)
+   ========================================================================== */
+
+.container,
+.track-container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* Khối tiêu đề đầu trang */
+.container .track-header,
+.container > div:first-child {
+  background: #ffffff;
+  border: 1px solid #bae6fd;
+  border-top: 5px solid #0ea5e9;
+  border-radius: 14px;
+  padding: 1.4rem 1.75rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.08);
+  text-align: center;
+}
+
+.container h1,
+.container h2:first-child {
+  margin: 0 0 0.35rem;
+  color: #0284c7;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.container .track-subtitle,
+.container > div:first-child p {
+  margin: 0;
+  color: #475569;
+  font-size: 0.94rem;
+}
+
+/* Các khối card section (Thông tin hồ sơ, Lịch sử xử lý) */
+.container .track-card,
+.container .info-card,
+.container .history-card {
+  background: #ffffff;
+  border: 1px solid #bae6fd;
+  border-radius: 14px;
+  padding: 1.45rem 1.7rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.07);
+}
+
+.container .track-card h2,
+.container .track-card h3,
+.container .info-card h2,
+.container .info-card h3,
+.container .history-card h2,
+.container .history-card h3 {
+  margin: 0 0 1.05rem;
+  padding-bottom: 0.55rem;
+  color: #0369a1;
+  font-size: 1.15rem;
+  font-weight: 700;
+  border-bottom: 1px solid #e0f2fe;
+}
+
+/* Lưới 2 cột các ô thông tin hồ sơ */
+.container .info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1rem;
+}
+
+.container .info-item,
+.container .info-box {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.container .info-item:hover,
+.container .info-box:hover {
+  background-color: #f0f9ff;
+  border-color: #bae6fd;
+}
+
+.container .info-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 0.25rem;
+}
+
+.container .info-value {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* Badge trạng thái hiện tại */
+.container .status-badge,
+.container .badge-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.32rem 0.85rem;
+  border-radius: 999px;
+  background-color: #e0f2fe;
+  border: 1px solid #7dd3fc;
+  color: #0369a1;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+/* Khối Lịch sử xử lý dạng timeline */
+.container .timeline-item,
+.container .history-item {
+  position: relative;
+  padding: 0.65rem 0.95rem 0.65rem 1.15rem;
+  margin-bottom: 0.75rem;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #0284c7;
+  border-radius: 0 10px 10px 0;
+}
+
+.container .timeline-item:last-child,
+.container .history-item:last-child {
+  margin-bottom: 0;
+}
+
+.container .timeline-title,
+.container .history-title {
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 0.95rem;
+  margin-bottom: 0.2rem;
+}
+
+.container .timeline-status,
+.container .history-status {
+  font-size: 0.88rem;
+  color: #334155;
+  margin-bottom: 0.2rem;
+}
+
+.container .timeline-time,
+.container .history-time {
+  font-size: 0.82rem;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Footer nhỏ phía dưới */
+.container .track-footer,
+.container + p,
+.container > p:last-child {
+  text-align: center;
+  color: #64748b;
+  font-size: 0.85rem;
+  margin-top: 0.85rem;
+}
+
+@media (max-width: 720px) {
+  .container .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .container .track-header,
+  .container .track-card,
+  .container .info-card,
+  .container .history-card {
+    padding: 1.15rem 1.1rem;
+  }
+}
+
+/* Fix lỗi nét dấu tiếng Việt trên trang Tra cứu hồ sơ */
+.container,
+.container * {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+  letter-spacing: normal !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container h1,
+.container h2,
+.container h3 {
+  font-weight: 700 !important;
+}
+
+.container .info-value,
+.container .timeline-title,
+.container .history-title {
+  font-weight: 600 !important;
+}
+
+/* Ép hàng tiêu đề bảng trên trang Quản lý tài khoản & các bảng admin có nền xanh nhạt */
+.crud-admin-page table thead th,
+.crud-admin-page table tr:first-child th {
+  background-color: #e0f2fe !important;
+  color: #0369a1 !important;
+  font-weight: 700 !important;
+  border-bottom: 1px solid #bae6fd !important;
+}
+
+/* Mở rộng khung quản lý tài khoản & bảng để không bị bóp hẹp hoặc cắt ngang */
+.crud-admin-page {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.crud-admin-page table {
+  width: 100% !important;
+  max-width: 100% !important;
+  border-collapse: collapse !important;
+}
+
+/* Thu gọn nút Ngừng hoạt động / Kích hoạt trong cột Thao tác */
+.crud-admin-page td form,
+.crud-admin-page td .form-section {
+  display: inline-flex !important;
+  align-items: center !important;
+  width: auto !important;
+  background: transparent !important;
+  border: none !important;
+  border-left: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 0 0 0.35rem !important;
+}
+
+.crud-admin-page td form button,
+.crud-admin-page td button[type="submit"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  min-width: unset !important;
+  padding: 0.38rem 0.75rem !important;
+  margin: 0 !important;
+  font-size: 0.84rem !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* Tách từng hồ sơ đã có trong case-create.php thành thẻ gọn, dễ đọc */
+.intake-page-card .case-item {
+  background-color: #f8fafc !important;
+  border: 1px solid #cbd5e1 !important;
+  border-left: 4px solid #0ea5e9 !important;
+  border-radius: 10px !important;
+  padding: 0.85rem 1rem !important;
+  margin-bottom: 0.75rem !important;
+}
+
+.intake-page-card .case-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.intake-page-card .case-status-pill {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background-color: #e0f2fe;
+  color: #0369a1;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.intake-page-card .case-item p.muted {
+  margin: 0.25rem 0 0.55rem !important;
+  color: #475569 !important;
+  font-size: 0.88rem !important;
+}
+
+/* ==========================================================================
+   TRANG YÊU CẦU BỔ SUNG HỒ SƠ (case-supplements.php)
+   ========================================================================== */
+
+.crud-admin-page,
+.supplements-page {
+  background-color: #ffffff !important;
+  border: 1px solid #bae6fd !important;
+  border-top: 5px solid #0ea5e9 !important;
+  border-radius: 14px !important;
+  padding: 1.65rem 1.85rem !important;
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.08) !important;
+}
+
+.crud-admin-page h1,
+.crud-admin-page h2,
+.supplements-page h1,
+.supplements-page h2 {
+  margin: 0 0 0.5rem !important;
+  color: #0284c7 !important;
+  font-size: 1.45rem !important;
+  font-weight: 700 !important;
+}
+
+/* Dòng "Tổng số yêu cầu: 2" */
+.crud-admin-page > p,
+.supplements-page > p {
+  margin: 0 0 1.1rem !important;
+  color: #475569 !important;
+  font-size: 0.94rem !important;
+}
+
+.crud-admin-page > p strong,
+.supplements-page > p strong {
+  color: #0369a1 !important;
+}
+
+/* Bảng danh sách yêu cầu bổ sung */
+.crud-admin-page table,
+.supplements-page table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+}
+
+.crud-admin-page thead th,
+.supplements-page thead th {
+  background-color: #e0f2fe !important;
+  color: #0369a1 !important;
+  font-weight: 700 !important;
+  font-size: 0.9rem !important;
+  padding: 0.78rem 0.85rem !important;
+  border: 1px solid #bae6fd !important;
+  text-align: left !important;
+  white-space: nowrap;
+}
+
+.crud-admin-page tbody td,
+.supplements-page tbody td {
+  padding: 0.78rem 0.85rem !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+  font-size: 0.9rem !important;
+  vertical-align: middle !important;
+}
+
+.crud-admin-page tbody tr:nth-child(even),
+.supplements-page tbody tr:nth-child(even) {
+  background-color: #f8fafc !important;
+}
+
+.crud-admin-page tbody tr:hover,
+.supplements-page tbody tr:hover {
+  background-color: #f0f9ff !important;
+}
+
+/* Canh giữa cột STT, Trạng thái, Lần gửi, Số tập tin, Thao tác */
+.crud-admin-page th:nth-child(1),
+.crud-admin-page td:nth-child(1),
+.crud-admin-page th:nth-child(8),
+.crud-admin-page td:nth-child(8),
+.crud-admin-page th:nth-child(9),
+.crud-admin-page td:nth-child(9),
+.crud-admin-page th:nth-child(10),
+.crud-admin-page td:nth-child(10),
+.supplements-page th:nth-child(1),
+.supplements-page td:nth-child(1),
+.supplements-page th:nth-child(8),
+.supplements-page td:nth-child(8),
+.supplements-page th:nth-child(9),
+.supplements-page td:nth-child(9),
+.supplements-page th:nth-child(10),
+.supplements-page td:nth-child(10) {
+  text-align: center !important;
+}
+
+/* Badge trạng thái gọn đều */
+.crud-admin-page .badge,
+.crud-admin-page .status-badge,
+.supplements-page .badge,
+.supplements-page .status-badge {
+  display: inline-block;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Nút "Chi tiết hồ sơ" đồng bộ xanh nhạt */
+.crud-admin-page td a[href*="case-detail"],
+.supplements-page td a[href*="case-detail"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.38rem 0.72rem;
+  background-color: #f0f9ff;
+  color: #0284c7;
+  border: 1px solid #bae6fd;
+  border-radius: 7px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1.25;
+  transition: all 0.15s ease;
+}
+
+.crud-admin-page td a[href*="case-detail"]:hover,
+.supplements-page td a[href*="case-detail"]:hover {
+  background-color: #e0f2fe;
+  border-color: #7dd3fc;
+  color: #0369a1;
+}
+
+/* ==========================================================================
+   FIX BẢNG NẰM GỌN TRONG KHUNG CARD TRẮNG, KHÔNG CUỘN NGANG
+   ========================================================================== */
+
+.crud-admin-page,
+.supplements-page,
+.users-table-page {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow-x: hidden !important;
+}
+
+.crud-admin-page table,
+.supplements-page table,
+.users-table-page table {
+  width: 100% !important;
+  max-width: 100% !important;
+  table-layout: auto !important;
+  border-collapse: collapse !important;
+  margin: 0 !important;
+}
+
+/* Cho phép chữ trong ô tự xuống dòng hợp lý thay vì đẩy bảng tràn ngang */
+.crud-admin-page th,
+.crud-admin-page td,
+.supplements-page th,
+.supplements-page td,
+.users-table-page th,
+.users-table-page td {
+  white-space: normal !important;
+  word-break: break-word !important;
+  overflow-wrap: anywhere !important;
+  padding: 0.65rem 0.6rem !important;
+  font-size: 0.86rem !important;
+  line-height: 1.4 !important;
+}
+
+/* Các cột ngắn giữ gọn trên 1 dòng để bảng cân đối */
+.crud-admin-page th:first-child,
+.crud-admin-page td:first-child,
+.supplements-page th:first-child,
+.supplements-page td:first-child {
+  width: 48px;
+  white-space: nowrap !important;
+  text-align: center !important;
+}
+
+/* Cột thao tác / nút bấm gọn không bị bành ngang */
+.crud-admin-page td:last-child,
+.supplements-page td:last-child,
+.users-table-page td:last-child {
+  white-space: nowrap !important;
+}
+
+.crud-admin-page td a,
+.crud-admin-page td button,
+.supplements-page td a,
+.supplements-page td button {
+  padding: 0.34rem 0.55rem !important;
+  font-size: 0.8rem !important;
+  white-space: nowrap !important;
+}
+
+/* ==========================================================================
+   CANH GIỮA BẢNG TRONG KHUNG TRẮNG & CHỮ TIÊU ĐỀ ĐẦU BẢNG CHÍNH GIỮA
+   ========================================================================== */
+
+.crud-admin-page table,
+.supplements-page table,
+.users-table-page table {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin:0 auto !important;
+  border-collapse: collapse !important;
+}
+
+/* Ép chữ tiêu đề đầu bảng (th) nằm chính giữa từng cột */
+.crud-admin-page thead th,
+.crud-admin-page tr:first-child th,
+.supplements-page thead th,
+.supplements-page tr:first-child th,
+.users-table-page thead th,
+.users-table-page tr:first-child th {
+  text-align: center !important;
+  vertical-align: middle !important;
+  padding: 0.7rem 0.55rem !important;
+  font-size: 0.85rem !important;
+  line-height: 1.35 !important;
+}
+
+/* Nội dung ô dữ liệu: tránh bẻ gãy từng từ ngắn quá mức */
+.crud-admin-page tbody td,
+.supplements-page tbody td,
+.users-table-page tbody td {
+  padding: 0.7rem 0.55rem !important;
+  font-size: 0.85rem !important;
+  line-height: 1.42 !important;
+  vertical-align: middle !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+}
+
+/* Các cột mã / số / ngày giữ gọn để không gãy dòng lắt nhắt */
+.supplements-page th:nth-child(1),
+.supplements-page td:nth-child(1),
+.supplements-page th:nth-child(5),
+.supplements-page td:nth-child(5),
+.supplements-page th:nth-child(8),
+.supplements-page td:nth-child(8),
+.supplements-page th:nth-child(9),
+.supplements-page td:nth-child(9),
+.supplements-page th:nth-child(10),
+.supplements-page td:nth-child(10) {
+  text-align: center !important;
+}
+
+.supplements-page td:nth-child(2),
+.supplements-page td:nth-child(5),
+.supplements-page td:nth-child(7) {
+  white-space: nowrap !important;
+}
+
+/* Giữ trạng thái gọn đẹp như thẻ badge xanh/vàng nhạt */
+.supplements-page td:nth-child(8) {
+  white-space: normal !important;
+  min-width: 110px;
+}
+
+.supplements-page td:nth-child(8) span,
+.supplements-page td:nth-child(8) .badge,
+.crud-admin-page td .badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.78rem;
+  line-height: 1.3;
+}
+
+/* ==========================================================================
+   BADGE TRẠNG THÁI TRANG YÊU CẦU BỔ SUNG (case-supplements.php)
+   ========================================================================== */
+
+.crud-admin-page .status,
+.supplements-page .status {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0.28rem 0.7rem !important;
+  border-radius: 999px !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+}
+
+.crud-admin-page .status.pending,
+.supplements-page .status.pending {
+  background-color: var(--status-supp-bg, #fef3c7) !important;
+  color: var(--status-supp-text, #b45309) !important;
+  border: 1px solid #fde68a !important;
+}
+
+.crud-admin-page .status.submitted,
+.supplements-page .status.submitted {
+  background-color: var(--status-done-bg, #dcfce7) !important;
+  color: var(--status-done-text, #15803d) !important;
+  border: 1px solid #bbf7d0 !important;
+}
+
+.crud-admin-page .status.other,
+.supplements-page .status.other {
+  background-color: var(--sky-100, #e0f2fe) !important;
+  color: var(--sky-700, #0369a1) !important;
+  border: 1px solid var(--sky-200, #bae6fd) !important;
+}
+
+/* Fix tiêu đề cột Lần gửi & Số tập tin không bị bẻ dọc từng chữ cái */
+.crud-admin-page th:nth-child(9),
+.crud-admin-page th:nth-child(10),
+.supplements-page th:nth-child(9),
+.supplements-page th:nth-child(10) {
+  min-width: 64px !important;
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  text-align: center !important;
+}
+
+.crud-admin-page th:nth-child(6),
+.crud-admin-page th:nth-child(7),
+.supplements-page th:nth-child(6),
+.supplements-page th:nth-child(7) {
+  min-width: 90px !important;
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  text-align: center !important;  
+}
+
+.crud-admin-page th:nth-child(3),
+.supplements-page th:nth-child(3) {
+  min-width: 120px !important;
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  text-align: center !important;
+}
+
+/* ==========================================================================
+   CANH GIỮA KHUNG CARD TRẮNG TRONG VÙNG NỘI DUNG CHÍNH
+   ========================================================================== */
+
+.crud-admin-page {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 1.5rem !important;
+  padding-right: 1.5rem !important;
+  box-sizing: border-box !important;
+}
+
+.crud-admin-page .container {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* ==========================================================================
+   BẬT LẠI THANH TRƯỢT NGANG CHO BẢNG KHI CẦN
+   ========================================================================== */
+
+.crud-admin-page,
+.supplements-page,
+.users-table-page {
+  overflow-x: auto !important;
+}
+
+.crud-admin-page table,
+.supplements-page table,
+.users-table-page table {
+  width: max-content !important;
+  min-width: 100% !important;
+  table-layout: auto !important;
+}
+
+.crud-admin-page th,
+.crud-admin-page td,
+.supplements-page th,
+.supplements-page td,
+.users-table-page th,
+.users-table-page td {
+  white-space: nowrap !important;
+}
+
+/* ==========================================================================
+   TÁCH RIÊNG ĐỘ RỘNG CỘT 4: KHÔNG LÀM HẸP CỘT "PHỤ HUYNH" TRANG YÊU CẦU BỔ SUNG
+   ========================================================================== */
+
+/* Trả lại độ rộng bình thường cho cột 4 (Phụ huynh) trên trang yêu cầu bổ sung */
+.supplements-page th:nth-child(4),
+.supplements-page td:nth-child(4),
+.crud-admin-page:has(a[href*="case-detail"]) th:nth-child(4),
+.crud-admin-page:has(a[href*="case-detail"]) td:nth-child(4) {
+  width: auto !important;
+  min-width: 145px !important;
+  max-width: none !important;
+  text-align: left !important;
+  white-space: nowrap !important;
+}
+
+/* Chỉ thu gọn cột 4 (ví dụ Giới tính) ở các bảng quản lý không phải trang yêu cầu bổ sung */
+.crud-admin-page:not(:has(a[href*="case-detail"])) th:nth-child(4),
+.crud-admin-page:not(:has(a[href*="case-detail"])) td:nth-child(4),
+.users-table-page th:nth-child(4),
+.users-table-page td:nth-child(4) {
+  width: 96px !important;
+  min-width: 96px !important;
+  max-width: 120px !important;
+  text-align: center !important;
+}
+

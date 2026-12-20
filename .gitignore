@@ -1,16 +1,12 @@
-
-# Ignore local database credentials
-kiemtra.php
-
-# Ignore environment files
-.env
+# Thông tin kết nối và mật khẩu
 .env.*
+config/database.php
 
-# Ignore logs and temporary files
+# Dữ liệu tải lên
+uploads/*
+!uploads/.gitkeep
+
+# File tạm và nhật ký
 *.log
 .DS_Store
 Thumbs.db
-
-# Ignore editor settings
-.vscode/
-.idea/
