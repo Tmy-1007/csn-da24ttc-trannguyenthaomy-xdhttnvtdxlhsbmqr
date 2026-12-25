@@ -168,11 +168,11 @@ git clone https://github.com/Tmy-1007/csn-da24ttc-trannguyenthaomy-xdhttnvtdxlhs
 Tạo tệp .env tại thư mục gốc dự án dựa trên .env.example.
 Điền các thông tin cấu hình tương ứng:
 MYSQL_ROOT_PASSWORD=MyDockerPass123!
-APP_BASE_URL=http://localhost:8000
+APP_BASE_URL=http://IP_MAY:8000
 SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
 SMTP_USER=thaomyda24ttc@gmail.com
-SMTP_PASS=thaomyda24ttc@126
+SMTP_PASS=dbykrcnzrznwhffc
 SMTP_FROM_NAME=He thong quan ly ho so nhap hoc
 
 6.4. Khởi động hệ thống
