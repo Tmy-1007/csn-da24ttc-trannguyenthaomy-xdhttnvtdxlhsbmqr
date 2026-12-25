@@ -100,7 +100,6 @@ Git, GitHub
 
 QLHOSO_NHAPHOC_BANGQR/
 │
-├── README.md
 ├── progress-report/
 ├── thesis/
 │   ├── doc/
@@ -135,14 +134,14 @@ QLHOSO_NHAPHOC_BANGQR/
 │
 ├── vendor/
 │
+├── README.md
 ├── Dockerfile
 ├── docker-compose.yml
 ├── composer.json
 ├── composer.lock
 ├── .env
 ├── .gitignore
-├── php-upload.ini
-└── test_connection.php
+└── php-upload.ini
 
 Chức năng các thư mục:
 - progress-report/: Lưu báo cáo tiến độ thực hiện đồ án.
