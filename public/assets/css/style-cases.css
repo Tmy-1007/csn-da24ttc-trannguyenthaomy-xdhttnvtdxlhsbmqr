@@ -1,0 +1,193 @@
+/* ==========================================================================
+   TRANG QUẢN LÝ HỒ SƠ NHẬP HỌC (cases.php)
+   ========================================================================== */
+
+.cases-page-container {
+  background: #ffffff;
+  border: 1px solid #bae6fd;
+  border-radius: 14px;
+  padding: 1.5rem 1.75rem;
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.08);
+  overflow-x: auto;
+}
+
+.cases-page-container h1,
+.cases-page-container h2 {
+  margin: 0 0 1.15rem;
+  color: #0284c7;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* Bảng danh sách hồ sơ 11 cột */
+.cases-page-container table {
+  width: 100%;
+  min-width: 1080px; /* giữ các cột đủ rộng để không bẻ chữ lắt nhắt */
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 0.86rem;
+}
+
+.cases-page-container thead th {
+  background-color: #e0f2fe !important;
+  color: #0369a1 !important;
+  font-weight: 700;
+  text-align: left;
+  padding: 0.68rem 0.65rem;
+  border-bottom: 1px solid #bae6fd;
+  border-right: 1px solid #d0e8f8;
+  white-space: nowrap;
+}
+
+.cases-page-container thead th:first-child,
+.cases-page-container thead th:last-child {
+  text-align: center;
+}
+
+.cases-page-container tbody td {
+  padding: 0.62rem 0.65rem;
+  border-bottom: 1px solid #e2e8f0;
+  border-right: 1px solid #f1f5f9;
+  color: #1e293b;
+  vertical-align: middle;
+  line-height: 1.38;
+}
+
+.cases-page-container tbody td:first-child {
+  text-align: center;
+  font-weight: 600;
+  color: #475569;
+  width: 46px;
+}
+
+.cases-page-container tbody td:last-child {
+  text-align: center;
+  white-space: nowrap;
+  border-right: none;
+}
+
+.cases-page-container tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.cases-page-container tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+.cases-page-container tbody tr:hover {
+  background-color: #f0f9ff;
+}
+
+/* Mã hồ sơ & Số điện thoại giữ gọn trên 1 dòng */
+.cases-page-container tbody td:nth-child(2),
+.cases-page-container tbody td:nth-child(5) {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.cases-page-container tbody td:nth-child(2) {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+/* Ngày tiếp nhận & Hạn xử lý giữ ngày/giờ gọn */
+.cases-page-container tbody td:nth-child(7),
+.cases-page-container tbody td:nth-child(8) {
+  white-space: nowrap;
+  font-size: 0.83rem;
+  color: #334155;
+}
+
+/* Cột Trạng thái (cột thứ 9) dạng pill nhẹ */
+.cases-page-container tbody td:nth-child(9) {
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: #0369a1;
+}
+
+/* Nút "Chi tiết" ở cột Thao tác */
+.cases-page-container tbody td:last-child a {
+  display: inline-block;
+  padding: 0.28rem 0.65rem;
+  border-radius: 6px;
+  background-color: #e0f2fe;
+  border: 1px solid #7dd3fc;
+  color: #0369a1 !important;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: all 0.15s ease;
+}
+
+.cases-page-container tbody td:last-child a:hover {
+  background-color: #0284c7;
+  border-color: #0284c7;
+  color: #ffffff !important;
+}
+
+/* Thông báo khi xem danh sách hồ sơ quá hạn */
+.overdue-notice {
+    margin: -5px 0 12px;
+    color: #b91c1c;
+    font-size: 14px;
+}
+
+.back-to-all {
+    display: inline-block;
+    margin-bottom: 16px;
+    padding: 8px 13px;
+    border-radius: 6px;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.back-to-all:hover {
+    background: #bae6fd;
+}
+
+/* Làm nổi bật hồ sơ đã quá hạn */
+.cases-page-container tbody tr.case-overdue {
+    background-color: #fff1f2;
+}
+
+.cases-page-container tbody tr.case-overdue td {
+    color: #b91c1c;
+}
+
+.cases-page-container tbody tr.case-overdue:hover {
+    background-color: #ffe4e6;
+}
+
+.overdue-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.back-to-home {
+    display: inline-block;
+    padding: 8px 13px;
+    border-radius: 6px;
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.back-to-home:hover {
+    background: #e2e8f0;
+    color: #1e293b;
+}

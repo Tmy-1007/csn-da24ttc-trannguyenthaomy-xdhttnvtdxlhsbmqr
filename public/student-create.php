@@ -111,10 +111,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style-students.css">
+    <link rel="stylesheet" href="/assets/css/style-crud.css">
     <title>Thêm thông tin trẻ</title>
 </head>
 <body>
-<div class="crud-admin-page form">
+<div class="crud-admin-page students-page">
 <div class="container">
     <h2>THÊM THÔNG TIN TRẺ</h2>
 

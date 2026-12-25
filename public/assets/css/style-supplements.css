@@ -1,0 +1,429 @@
+/* ==========================================================================
+   TRANG YÊU CẦU BỔ SUNG HỒ SƠ (case-supplements.php)
+   ========================================================================== */
+
+.supplements-page,
+.supplements-page {
+  background-color: #ffffff !important;
+  border: 1px solid #bae6fd !important;
+  border-top: 5px solid #0ea5e9 !important;
+  border-radius: 14px !important;
+  padding: 1.65rem 1.85rem !important;
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.08) !important;
+}
+
+.supplements-page h1,
+.supplements-page h2,
+.supplements-page h1,
+.supplements-page h2 {
+  margin: 0 0 0.5rem !important;
+  color: #0284c7 !important;
+  font-size: 1.45rem !important;
+  font-weight: 700 !important;
+}
+
+/* Dòng "Tổng số yêu cầu: 2" */
+.supplements-page > p,
+.supplements-page > p {
+  margin: 0 0 1.1rem !important;
+  color: #475569 !important;
+  font-size: 0.94rem !important;
+}
+
+.supplements-page > p strong,
+.supplements-page > p strong {
+  color: #0369a1 !important;
+}
+
+/* Bảng danh sách yêu cầu bổ sung */
+.supplements-page table,
+.supplements-page table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+}
+
+.supplements-page thead th,
+.supplements-page thead th {
+  background-color: #e0f2fe !important;
+  color: #0369a1 !important;
+  font-weight: 700 !important;
+  font-size: 0.9rem !important;
+  padding: 0.78rem 0.85rem !important;
+  border: 1px solid #bae6fd !important;
+  text-align: left !important;
+  white-space: nowrap;
+}
+
+.supplements-page tbody td,
+.supplements-page tbody td {
+  padding: 0.78rem 0.85rem !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+  font-size: 0.9rem !important;
+  vertical-align: middle !important;
+}
+
+.supplements-page tbody tr:nth-child(even),
+.supplements-page tbody tr:nth-child(even) {
+  background-color: #f8fafc !important;
+}
+
+.supplements-page tbody tr:hover,
+.supplements-page tbody tr:hover {
+  background-color: #f0f9ff !important;
+}
+
+/* Canh giữa cột STT, Trạng thái, Lần gửi, Số tập tin, Thao tác */
+.supplements-page th:nth-child(1),
+.supplements-page td:nth-child(1),
+.supplements-page th:nth-child(8),
+.supplements-page td:nth-child(8),
+.supplements-page th:nth-child(9),
+.supplements-page td:nth-child(9),
+.supplements-page th:nth-child(10),
+.supplements-page td:nth-child(10),
+.supplements-page th:nth-child(1),
+.supplements-page td:nth-child(1),
+.supplements-page th:nth-child(8),
+.supplements-page td:nth-child(8),
+.supplements-page th:nth-child(9),
+.supplements-page td:nth-child(9),
+.supplements-page th:nth-child(10),
+.supplements-page td:nth-child(10) {
+  text-align: center !important;
+}
+
+/* Badge trạng thái gọn đều */
+.supplements-page .badge,
+.supplements-page .status-badge,
+.supplements-page .badge,
+.supplements-page .status-badge {
+  display: inline-block;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Nút "Chi tiết hồ sơ" đồng bộ xanh nhạt */
+.supplements-page td a[href*="case-detail"],
+.supplements-page td a[href*="case-detail"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.38rem 0.72rem;
+  background-color: #f0f9ff;
+  color: #0284c7;
+  border: 1px solid #bae6fd;
+  border-radius: 7px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1.25;
+  transition: all 0.15s ease;
+}
+
+.supplements-page td a[href*="case-detail"]:hover,
+.supplements-page td a[href*="case-detail"]:hover {
+  background-color: #e0f2fe;
+  border-color: #7dd3fc;
+  color: #0369a1;
+}
+
+/* ==========================================================================
+   FIX BẢNG NẰM GỌN TRONG KHUNG CARD TRẮNG, KHÔNG CUỘN NGANG
+   ========================================================================== */
+
+.supplements-page,
+.supplements-page,
+.users-table-page {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow-x: hidden !important;
+}
+
+.supplements-page table,
+.supplements-page table,
+.users-table-page table {
+  width: 100% !important;
+  max-width: 100% !important;
+  table-layout: auto !important;
+  border-collapse: collapse !important;
+  margin: 0 !important;
+}
+
+/* Cho phép chữ trong ô tự xuống dòng hợp lý thay vì đẩy bảng tràn ngang */
+.supplements-page th,
+.supplements-page td,
+.supplements-page th,
+.supplements-page td,
+.users-table-page th,
+.users-table-page td {
+  white-space: normal !important;
+  word-break: break-word !important;
+  overflow-wrap: anywhere !important;
+  padding: 0.65rem 0.6rem !important;
+  font-size: 0.86rem !important;
+  line-height: 1.4 !important;
+}
+
+/* Các cột ngắn giữ gọn trên 1 dòng để bảng cân đối */
+.supplements-page th:first-child,
+.supplements-page td:first-child,
+.supplements-page th:first-child,
+.supplements-page td:first-child {
+  width: 48px;
+  white-space: nowrap !important;
+  text-align: center !important;
+}
+
+/* Cột thao tác / nút bấm gọn không bị bành ngang */
+.supplements-page td:last-child,
+.supplements-page td:last-child,
+.users-table-page td:last-child {
+  white-space: nowrap !important;
+}
+
+.supplements-page td a,
+.supplements-page td button,
+.supplements-page td a,
+.supplements-page td button {
+  padding: 0.34rem 0.55rem !important;
+  font-size: 0.8rem !important;
+  white-space: nowrap !important;
+}
+
+/* ==========================================================================
+   CANH GIỮA BẢNG TRONG KHUNG TRẮNG & CHỮ TIÊU ĐỀ ĐẦU BẢNG CHÍNH GIỮA
+   ========================================================================== */
+
+.supplements-page table,
+.supplements-page table,
+.users-table-page table {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin:0 auto !important;
+  border-collapse: collapse !important;
+}
+
+/* Ép chữ tiêu đề đầu bảng (th) nằm chính giữa từng cột */
+.supplements-page thead th,
+.supplements-page tr:first-child th,
+.supplements-page thead th,
+.supplements-page tr:first-child th,
+.users-table-page thead th,
+.users-table-page tr:first-child th {
+  text-align: center !important;
+  vertical-align: middle !important;
+  padding: 0.7rem 0.55rem !important;
+  font-size: 0.85rem !important;
+  line-height: 1.35 !important;
+}
+
+/* Nội dung ô dữ liệu: tránh bẻ gãy từng từ ngắn quá mức */
+.supplements-page tbody td,
+.supplements-page tbody td,
+.users-table-page tbody td {
+  padding: 0.7rem 0.55rem !important;
+  font-size: 0.85rem !important;
+  line-height: 1.42 !important;
+  vertical-align: middle !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+}
+
+/* Các cột mã / số / ngày giữ gọn để không gãy dòng lắt nhắt */
+.supplements-page th:nth-child(1),
+.supplements-page td:nth-child(1),
+.supplements-page th:nth-child(5),
+.supplements-page td:nth-child(5),
+.supplements-page th:nth-child(8),
+.supplements-page td:nth-child(8),
+.supplements-page th:nth-child(9),
+.supplements-page td:nth-child(9),
+.supplements-page th:nth-child(10),
+.supplements-page td:nth-child(10) {
+  text-align: center !important;
+}
+
+.supplements-page td:nth-child(2),
+.supplements-page td:nth-child(5),
+.supplements-page td:nth-child(7) {
+  white-space: nowrap !important;
+}
+
+/* Giữ trạng thái gọn đẹp như thẻ badge xanh/vàng nhạt */
+.supplements-page td:nth-child(8) {
+  white-space: normal !important;
+  min-width: 110px;
+}
+
+.supplements-page td:nth-child(8) span,
+.supplements-page td:nth-child(8) .badge,
+.supplements-page td .badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.78rem;
+  line-height: 1.3;
+}
+
+/* ==========================================================================
+   BADGE TRẠNG THÁI TRANG YÊU CẦU BỔ SUNG (case-supplements.php)
+   ========================================================================== */
+
+.supplements-page .status,
+.supplements-page .status {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0.28rem 0.7rem !important;
+  border-radius: 999px !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+}
+
+.supplements-page .status.pending,
+.supplements-page .status.pending {
+  background-color: var(--status-supp-bg, #fef3c7) !important;
+  color: var(--status-supp-text, #b45309) !important;
+  border: 1px solid #fde68a !important;
+}
+
+.supplements-page .status.submitted,
+.supplements-page .status.submitted {
+  background-color: var(--status-done-bg, #dcfce7) !important;
+  color: var(--status-done-text, #15803d) !important;
+  border: 1px solid #bbf7d0 !important;
+}
+
+.supplements-page .status.other,
+.supplements-page .status.other {
+  background-color: var(--sky-100, #e0f2fe) !important;
+  color: var(--sky-700, #0369a1) !important;
+  border: 1px solid var(--sky-200, #bae6fd) !important;
+}
+
+/* Fix tiêu đề cột Lần gửi & Số tập tin không bị bẻ dọc từng chữ cái */
+.supplements-page th:nth-child(9),
+.supplements-page th:nth-child(10),
+.supplements-page th:nth-child(9),
+.supplements-page th:nth-child(10) {
+  min-width: 64px !important;
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  text-align: center !important;
+}
+
+.supplements-page th:nth-child(6),
+.supplements-page th:nth-child(7),
+.supplements-page th:nth-child(6),
+.supplements-page th:nth-child(7) {
+  min-width: 90px !important;
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  text-align: center !important;  
+}
+
+.supplements-page th:nth-child(3),
+.supplements-page th:nth-child(3) {
+  min-width: 120px !important;
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  text-align: center !important;
+}
+
+/* ==========================================================================
+   CANH GIỮA KHUNG CARD TRẮNG TRONG VÙNG NỘI DUNG CHÍNH
+   ========================================================================== */
+
+.supplements-page {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 1.5rem !important;
+  padding-right: 1.5rem !important;
+  box-sizing: border-box !important;
+}
+
+.supplements-page .container {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* ==========================================================================
+   TÁCH RIÊNG ĐỘ RỘNG CỘT 4: KHÔNG LÀM HẸP CỘT "PHỤ HUYNH" TRANG YÊU CẦU BỔ SUNG
+   ========================================================================== */
+
+/* Trả lại độ rộng bình thường cho cột 4 (Phụ huynh) trên trang yêu cầu bổ sung */
+.supplements-page th:nth-child(4),
+.supplements-page td:nth-child(4),
+.supplements-page:has(a[href*="case-detail"]) th:nth-child(4),
+.supplements-page:has(a[href*="case-detail"]) td:nth-child(4) {
+  width: auto !important;
+  min-width: 145px !important;
+  max-width: none !important;
+  text-align: left !important;
+  white-space: nowrap !important;
+}
+
+/* ==========================================================
+   ĐỊNH DẠNG BẢNG QUẢN LÝ TÀI KHOẢN, PHÒNG BAN, LOẠI HỒ SƠ
+   ========================================================== */
+
+/* Bảng nằm gọn trong khung quản lý */
+.supplements-page table {
+    width: 100% !important;
+    max-width: 100% !important;
+    table-layout: auto !important;
+    border-collapse: collapse !important;
+}
+
+/* Tiêu đề và nội dung được xuống dòng khi cần */
+.supplements-page table th,
+.supplements-page table td {
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: anywhere !important;
+    vertical-align: middle !important;
+}
+
+/* Cột STT */
+.supplements-page table th:first-child,
+.supplements-page table td:first-child {
+    width: 55px;
+    min-width: 45px;
+    text-align: center !important;
+    white-space: nowrap !important;
+}
+
+/* Cột thao tác giữ các nút trên cùng một hàng */
+.supplements-page table th:last-child,
+.supplements-page table td:last-child {
+    white-space: nowrap !important;
+    text-align: center !important;
+}
+
+/* Không để nút thao tác bị bẻ chữ */
+.supplements-page table td:last-child a,
+.supplements-page table td:last-child button {
+    white-space: nowrap !important;
+}

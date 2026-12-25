@@ -99,6 +99,7 @@ if ($token === '' || !preg_match('/^[a-f0-9]{64}$/', $token)) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/style-auth.css">
     <title>Đặt lại mật khẩu</title>
 </head>
 <body class="login-page">

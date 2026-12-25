@@ -113,7 +113,7 @@ if (!empty($_SESSION['user_id'])) {
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="assets/css/style.css">
-
+    <link rel="stylesheet" href="assets/css/style-case-detail.css">
     <title>Chi tiết hồ sơ</title>
 </head>
 <body>
@@ -308,9 +308,9 @@ $host = $_SERVER['HTTP_HOST'] ?? '';
 
 if (
     $host === 'localhost:8000' ||
-    $host === '192.168.2.28:8000'
+    $host === '192.168.2.14:8000'
 ) {
-    $baseUrl = 'http://192.168.2.28:8000';
+    $baseUrl = 'http://192.168.2.14:8000';
 } else {
     $scheme = (
         !empty($_SERVER['HTTPS']) &&
@@ -407,9 +407,8 @@ $trackingUrl = rtrim($baseUrl, '/') . '/track.php?token='
 
     <button
         type="button"
-        onclick="navigator.clipboard.writeText(document.getElementById('trackingUrl').value)
-            .then(() => alert('Đã sao chép đường dẫn tra cứu!'))
-            .catch(() => alert('Không thể tự động sao chép. Bạn hãy chọn và sao chép đường dẫn trong ô.'))"
+        id="copyTrackingUrlBtn"
+        onclick="copyTrackingUrl()"
         style="padding: 10px 15px; cursor: pointer;"
     >
         Sao chép đường dẫn
@@ -555,6 +554,47 @@ $actionLabel = $actionNames[$history['action_type']]
 </div>
         </div>
 <script>
+async function copyTrackingUrl() {
+    const input = document.getElementById('trackingUrl');
+    const button = document.getElementById('copyTrackingUrlBtn');
+
+    if (!input) {
+        alert('Không tìm thấy đường dẫn tra cứu.');
+        return;
+    }
+
+    const url = input.value;
+
+    try {
+        // Clipboard API hoạt động trong secure context (HTTPS hoặc localhost).
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(url);
+        } else {
+            throw new Error('Clipboard API không khả dụng');
+        }
+
+        alert('Đã sao chép đường dẫn tra cứu!');
+    } catch (error) {
+        // Cách dự phòng cho trang chạy bằng HTTP hoặc trình duyệt chặn Clipboard API.
+        input.focus();
+        input.select();
+        input.setSelectionRange(0, input.value.length);
+
+        let copied = false;
+        try {
+            copied = document.execCommand('copy');
+        } catch (fallbackError) {
+            copied = false;
+        }
+
+        if (copied) {
+            alert('Đã sao chép đường dẫn tra cứu!');
+        } else {
+            alert('Trình duyệt không cho phép sao chép tự động. Đường dẫn đã được chọn, bạn nhấn Ctrl + C để sao chép.');
+        }
+    }
+}
+
 function printAppointment() {
     const slip = document.querySelector('.appointment-slip-area');
     if (!slip) return;

@@ -43,6 +43,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style-password.css">
+    <link rel="stylesheet" href="/assets/css/style-crud.css">
     <title>Đổi mật khẩu cá nhân</title>
 </head>
 <body>
@@ -61,19 +63,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <label for="current_password">Mật khẩu hiện tại</label>
         <div class="password-field">
             <input type="password" name="old_password" id="current_password" autocomplete="current-password" required>
-            <button class="toggle-password-btn" type="button" data-password-target="current_password" aria-label="Hiện mật khẩu" aria-pressed="false">👁</button>
+            <button class="toggle-password-btn" type="button" data-password-target="current_password" aria-label="Hiện mật khẩu" aria-pressed="false">◡</button>
         </div>
 
         <label for="new_password">Mật khẩu mới</label>
         <div class="password-field">
             <input type="password" name="new_password" id="new_password" autocomplete="new-password" required>
-            <button class="toggle-password-btn" type="button" data-password-target="new_password" aria-label="Hiện mật khẩu" aria-pressed="false">👁</button>
+            <button class="toggle-password-btn" type="button" data-password-target="new_password" aria-label="Hiện mật khẩu" aria-pressed="false">◡</button>
         </div>
 
         <label for="confirm_password">Xác nhận mật khẩu mới</label>
         <div class="password-field">
             <input type="password" name="confirm_password" id="confirm_password" autocomplete="new-password" required>
-            <button class="toggle-password-btn" type="button" data-password-target="confirm_password" aria-label="Hiện mật khẩu" aria-pressed="false">👁</button>
+            <button class="toggle-password-btn" type="button" data-password-target="confirm_password" aria-label="Hiện mật khẩu" aria-pressed="false">◡</button>
         </div>
 
         <button type="submit">Đổi mật khẩu</button>
@@ -94,7 +96,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             const willShow = passwordInput.type === 'password';
             passwordInput.type = willShow ? 'text' : 'password';
-            button.textContent = willShow ? '◡' : '👁';
+            button.textContent = willShow ? '👁' : '◡';
             button.setAttribute('aria-label', willShow ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
             button.setAttribute('aria-pressed', willShow ? 'true' : 'false');
         });

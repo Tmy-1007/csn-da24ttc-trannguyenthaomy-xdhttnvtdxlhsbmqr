@@ -27,10 +27,12 @@ $users = $stmt->fetchAll();
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style-users.css">
+    <link rel="stylesheet" href="/assets/css/style-crud.css">
     <title>Quản lý tài khoản</title>
 </head>
 <body>
-<div class="crud-admin-page">
+<div class="crud-admin-page users-page">
 <h2>QUẢN LÝ TÀI KHOẢN</h2>
 <div style="margin: 15px 0;">
     <a href="/user-create.php"

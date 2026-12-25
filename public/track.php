@@ -88,102 +88,11 @@ $actionNames = [
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style-track.css?v=3">
 <title>Tra cứu hồ sơ</title>
 
-<style>
-* {
-    box-sizing: border-box;
-}
 
-body {
-    font-family: Arial, sans-serif;
-    background: #f3f6fb;
-    margin: 0;
-    padding: 30px 15px;
-    color: #263445;
-}
-
-.container {
-    max-width: 850px;
-    margin: auto;
-}
-
-.card {
-    background: white;
-    padding: 24px;
-    margin-bottom: 18px;
-    border-radius: 12px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-}
-
-h1, h2 {
-    margin-top: 0;
-}
-
-h1 {
-    color: #1d4ed8;
-    text-align: center;
-}
-
-.info {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-}
-
-.info-item {
-    padding: 12px;
-    background: #f8fafc;
-    border-radius: 8px;
-}
-
-.info-item small {
-    display: block;
-    color: #64748b;
-    margin-bottom: 6px;
-}
-
-.status {
-    display: inline-block;
-    padding: 8px 14px;
-    background: #dbeafe;
-    color: #1d4ed8;
-    border-radius: 20px;
-    font-weight: bold;
-}
-
-.history-item {
-    border-left: 3px solid #2563eb;
-    padding: 5px 0 15px 16px;
-    margin-left: 5px;
-}
-
-.history-item small {
-    color: #64748b;
-}
-
-.notice {
-    padding: 15px;
-    background: #fff7ed;
-    border-left: 4px solid #f59e0b;
-    border-radius: 6px;
-    line-height: 1.6;
-}
-
-.error {
-    color: #b91c1c;
-    background: #fee2e2;
-    padding: 15px;
-    border-radius: 8px;
-}
-
-@media (max-width: 600px) {
-    .info {
-        grid-template-columns: 1fr;
-    }
-}
-</style>
 </head>
 
 <body>

@@ -25,11 +25,12 @@ $applicants = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="assets/css/style.css">
-
+    <link rel="stylesheet" href="assets/css/style-applicants.css">
+    <link rel="stylesheet" href="/assets/css/style-crud.css">
     <title>Quản lý phụ huynh</title>
 </head>
 <body>
-<div class="crud-admin-page">
+<div class="crud-admin-page applicants-page">
 <div class="container">
     <h2>DANH SÁCH THÔNG TIN PHỤ HUYNH / NGƯỜI GIÁM HỘ</h2>
 

@@ -56,6 +56,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style-users.css">
+    <link rel="stylesheet" href="/assets/css/style-crud.css">
+    <link rel="stylesheet" href="/assets/css/style-password.css">
     <title>Đổi mật khẩu</title>
 </head>
 <body>

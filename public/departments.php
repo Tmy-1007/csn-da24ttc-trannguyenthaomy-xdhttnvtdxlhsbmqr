@@ -51,10 +51,12 @@ $departments = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style-department.css">
+    <link rel="stylesheet" href="/assets/css/style-crud.css">
     <title>Quản lý phòng ban</title>
 </head>
 <body>
-<div class="crud-admin-page">
+<div class="crud-admin-page departments-page">
 <div class="container">
     <h2>CÁC PHÒNG BAN TRONG HỆ THỐNG</h2>
     <?php if ($message !== ''): ?>

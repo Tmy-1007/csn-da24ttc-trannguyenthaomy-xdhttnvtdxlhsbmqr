@@ -3,10 +3,13 @@
 config/database.php
 
 # Dữ liệu tải lên
-uploads/*
-!uploads/.gitkeep
+upload/*
+!upload/.gitkeep
 
 # File tạm và nhật ký
 *.log
 .DS_Store
 Thumbs.db
+
+# Thư viện Composer
+/vendor/

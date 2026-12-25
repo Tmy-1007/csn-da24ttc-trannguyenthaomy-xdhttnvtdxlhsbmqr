@@ -35,10 +35,12 @@ $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style-students.css">
+    <link rel="stylesheet" href="/assets/css/style-crud.css">
     <title>Quản lý thông tin trẻ</title>
 </head>
 <body>
-<div class="crud-admin-page students-table-page">
+<div class="crud-admin-page students-page">
 <div class="container">
     <h2>DANH SÁCH THÔNG TIN TRẺ</h2>
 

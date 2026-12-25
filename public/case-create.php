@@ -299,7 +299,8 @@ if (!$selectedApplicant && $applicantId > 0 && !$showNewApplicant) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style-intake.css?v=2">
 <title>Tiếp nhận hồ sơ đăng ký nhập học</title>
 </head>
 <body>
@@ -324,7 +325,8 @@ if (!$selectedApplicant && $applicantId > 0 && !$showNewApplicant) {
         <input type="text" name="new_parent_name" value="<?= e($_POST['new_parent_name'] ?? '') ?>" required>
         <label>Số điện thoại <span class="required">*</span></label>
         <input type="text" name="new_parent_phone" value="<?= e($phone) ?>" required>
-        <label>Email</label><input type="email" name="new_parent_email" value="<?= e($_POST['new_parent_email'] ?? '') ?>">
+        <label>Email</label>
+        <input type="email" name="new_parent_email" class="intake-email-input" value="<?= e($_POST['new_parent_email'] ?? '') ?>">
         <label>Địa chỉ</label><input type="text" name="new_parent_address" value="<?= e($_POST['new_parent_address'] ?? '') ?>">
     </div>
     <div class="form-section">

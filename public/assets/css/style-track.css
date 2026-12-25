@@ -1,0 +1,377 @@
+/* ==========================================================================
+   TRANG TRA CỨU HỒ SƠ NHẬP HỌC (track.php)
+   ========================================================================== */
+
+.container,
+.track-container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* Khối tiêu đề đầu trang */
+.container .track-header,
+.container > div:first-child {
+  background: #ffffff;
+  border: 1px solid #bae6fd;
+  border-top: 5px solid #0ea5e9;
+  border-radius: 14px;
+  padding: 1.4rem 1.75rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.08);
+  text-align: center;
+}
+
+.container h1,
+.container h2:first-child {
+  margin: 0 0 0.35rem;
+  color: #0284c7;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.container .track-subtitle,
+.container > div:first-child p {
+  margin: 0;
+  color: #475569;
+  font-size: 0.94rem;
+}
+
+/* Các khối card section (Thông tin hồ sơ, Lịch sử xử lý) */
+.container .track-card,
+.container .info-card,
+.container .history-card {
+  background: #ffffff;
+  border: 1px solid #bae6fd;
+  border-radius: 14px;
+  padding: 1.45rem 1.7rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.07);
+}
+
+.container .track-card h2,
+.container .track-card h3,
+.container .info-card h2,
+.container .info-card h3,
+.container .history-card h2,
+.container .history-card h3 {
+  margin: 0 0 1.05rem;
+  padding-bottom: 0.55rem;
+  color: #0369a1;
+  font-size: 1.15rem;
+  font-weight: 700;
+  border-bottom: 1px solid #e0f2fe;
+}
+
+/* Lưới 2 cột các ô thông tin hồ sơ */
+.container .info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1rem;
+}
+
+.container .info-item,
+.container .info-box {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.container .info-item:hover,
+.container .info-box:hover {
+  background-color: #f0f9ff;
+  border-color: #bae6fd;
+}
+
+.container .info-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 0.25rem;
+}
+
+.container .info-value {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* Badge trạng thái hiện tại */
+.container .status-badge,
+.container .badge-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.32rem 0.85rem;
+  border-radius: 999px;
+  background-color: #e0f2fe;
+  border: 1px solid #7dd3fc;
+  color: #0369a1;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+/* Khối Lịch sử xử lý dạng timeline */
+.container .timeline-item,
+.container .history-item {
+  position: relative;
+  padding: 0.65rem 0.95rem 0.65rem 1.15rem;
+  margin-bottom: 0.75rem;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #0284c7;
+  border-radius: 0 10px 10px 0;
+}
+
+.container .timeline-item:last-child,
+.container .history-item:last-child {
+  margin-bottom: 0;
+}
+
+.container .timeline-title,
+.container .history-title {
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 0.95rem;
+  margin-bottom: 0.2rem;
+}
+
+.container .timeline-status,
+.container .history-status {
+  font-size: 0.88rem;
+  color: #334155;
+  margin-bottom: 0.2rem;
+}
+
+.container .timeline-time,
+.container .history-time {
+  font-size: 0.82rem;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Footer nhỏ phía dưới */
+.container .track-footer,
+.container + p,
+.container > p:last-child {
+  text-align: center;
+  color: #64748b;
+  font-size: 0.85rem;
+  margin-top: 0.85rem;
+}
+
+@media (max-width: 720px) {
+  .container .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .container .track-header,
+  .container .track-card,
+  .container .info-card,
+  .container .history-card {
+    padding: 1.15rem 1.1rem;
+  }
+}
+
+/* Fix lỗi nét dấu tiếng Việt trên trang Tra cứu hồ sơ */
+.container,
+.container * {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+  letter-spacing: normal !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container h1,
+.container h2,
+.container h3 {
+  font-weight: 700 !important;
+}
+
+.container .info-value,
+.container .timeline-title,
+.container .history-title {
+  font-weight: 600 !important;
+}
+
+
+
+/* ======================================================================
+   DIEU CHINH GIAO DIEN TRA CUU - mot khung cho moi khu vuc, dong thong tin gon
+   ====================================================================== */
+.container {
+  width: min(100%, 960px);
+  padding: 0;
+}
+
+.container > .card {
+  background: #fff;
+  border: 1px solid #dbeaf3;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(15, 75, 110, 0.055);
+  padding: 22px 24px;
+  margin: 0 0 18px;
+}
+
+.container > .card:first-child {
+  border: 1px solid #bae6fd;
+  border-top: 5px solid #0ea5e9;
+  padding: 25px 24px 21px;
+  text-align: center;
+}
+
+.container > .card:first-child h1 {
+  margin: 0 0 7px;
+  color: #087eae;
+  font-size: 1.5rem;
+  line-height: 1.35;
+}
+
+.container > .card:first-child p {
+  margin: 0;
+  color: #718096;
+  font-size: 0.94rem;
+}
+
+.container > .card h2 {
+  margin: 0 0 12px;
+  padding: 0 0 10px;
+  color: #087eae;
+  font-size: 1.2rem;
+  line-height: 1.4;
+  border-bottom: 1px solid #e5eef4;
+}
+
+/* Bố cục thông tin hồ sơ: 2 cột */
+.container .info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 24px;
+    align-items: stretch;
+}
+
+/* Thẻ thông tin */
+.container .info-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 8px;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 82px;
+    height: auto;
+
+    padding: 14px 16px;
+    box-sizing: border-box;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+/* Nhãn thông tin */
+.container .info-item small {
+    display: block;
+    margin: 0;
+    color: #64748b;
+}
+
+/* Giá trị thông tin */
+.container .info-item strong {
+    display: block;
+    margin: 0;
+    color: #263445;
+    overflow-wrap: anywhere;
+}
+
+.container .info-item:last-child {
+  border-bottom: 0;
+}
+
+.container .info-item:hover {
+  background: #f8fcff;
+  border-color: #edf2f6;
+}
+
+.container .status {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border: 1px solid #c5e7f8;
+  border-radius: 999px;
+  background: #edf8fe;
+  color: #087eae;
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+/* Lich su: mot khung noi dung, moi lan xu ly la mot muc gon */
+.container .history-item {
+  margin: 0;
+  padding: 13px 16px;
+  background: #f9fcfe;
+  border: 0;
+  border-left: 4px solid #0e91c3;
+  border-radius: 0 8px 8px 0;
+}
+
+.container .history-item + .history-item {
+  margin-top: 10px;
+}
+
+.container .history-item strong {
+  display: block;
+  margin-bottom: 7px;
+  color: #26384a;
+  font-size: 0.96rem;
+}
+
+.container .history-item p {
+  margin: 0 0 7px;
+  color: #475569;
+  font-size: 0.9rem;
+}
+
+.container .history-item small {
+  color: #718096;
+  font-size: 0.82rem;
+}
+
+.container > p:last-child {
+  margin: 3px 0 0;
+  padding: 2px 0 8px;
+  color: #718096;
+  text-align: center;
+  font-size: 0.84rem;
+}
+
+@media (max-width: 640px) {
+    body {
+        padding: 18px 12px;
+    }
+
+    .container > .card {
+        padding: 17px 15px;
+    }
+
+    .container > .card:first-child {
+        padding: 21px 15px 17px;
+    }
+
+    .container .info-item {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 12px;
+        min-width: 0;
+    }
+
+    .container .info-item small {
+        display: block;
+        margin-bottom: 0;
+    }
+}

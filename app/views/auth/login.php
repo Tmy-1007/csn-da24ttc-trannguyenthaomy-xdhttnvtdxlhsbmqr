@@ -9,6 +9,7 @@ unset($_SESSION['login_error']);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/style-auth.css">
     <title>Đăng nhập hệ thống</title>
 </head>
 <body class="login-page">
@@ -29,7 +30,7 @@ unset($_SESSION['login_error']);
                 <p>Mật khẩu</p>
                 <div class="password-field">
                     <input type="password" name="password" id="password" required>
-                    <button type="button" onclick="togglePassword()" aria-label="Hiện hoặc ẩn mật khẩu">👁</button>
+                    <button type="button" onclick="togglePassword()" aria-label="Hiện hoặc ẩn mật khẩu">◡</button>
                 </div>
 
                 <p style="text-align: left; margin: 8px 0 14px;">
@@ -51,7 +52,7 @@ unset($_SESSION['login_error']);
         const isHidden = password.type === 'password';
 
         password.type = isHidden ? 'text' : 'password';
-        button.textContent = isHidden ? '◡' : '👁';
+        button.textContent = isHidden ? '👁' : '◡';
     }
     </script>
 </body>

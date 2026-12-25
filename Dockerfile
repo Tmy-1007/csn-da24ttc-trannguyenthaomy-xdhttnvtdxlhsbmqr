@@ -20,9 +20,12 @@ WORKDIR /var/www/html
 
 COPY . /var/www/html
 
-# Phân quyền thư mục uploads
-RUN mkdir -p /var/www/html/uploads \
-    && chown -R www-data:www-data /var/www/html/uploads \
-    && chmod -R 775 /var/www/html/uploads
+# Cài đặt các thư viện PHP từ composer.lock
+RUN composer install --no-interaction --prefer-dist --optimize-autoloader
+
+# Phân quyền thư mục upload
+RUN mkdir -p /var/www/html/upload/supplements \
+    && chown -R www-data:www-data /var/www/html/upload \
+    && chmod -R 775 /var/www/html/upload
 
 EXPOSE 80

@@ -53,10 +53,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style-department.css">
+    <link rel="stylesheet" href="/assets/css/style-crud.css">
     <title>Chỉnh sửa phòng ban</title>
 </head>
 <body>
-<div class="crud-admin-page">
+<div class="crud-admin-page departments-page">
 <div class="container">
     <h2>CHỈNH SỬA PHÒNG BAN</h2>
 

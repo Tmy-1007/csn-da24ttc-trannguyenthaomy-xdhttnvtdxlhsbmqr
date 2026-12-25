@@ -75,6 +75,9 @@ $departments = $conn->query(
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style-users.css">
+    <link rel="stylesheet" href="/assets/css/style-crud.css">
+    <link rel="stylesheet" href="/assets/css/style-password.css">
     <title>Sửa tài khoản</title>
 </head>
 <body>

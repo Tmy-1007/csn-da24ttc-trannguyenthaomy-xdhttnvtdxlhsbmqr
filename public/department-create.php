@@ -44,6 +44,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style-department.css">
+    <link rel="stylesheet" href="/assets/css/style-crud.css">
     <title>Thêm phòng ban</title>
     <style>
         body {

@@ -1,0 +1,33 @@
+/* ==========================================================================
+    DANH SÁCH THÔNG TIN PHỤ HUYNH & TRẺ (dùng chung với .crud-admin-page)
+   ========================================================================== */
+/* Bảng Danh sách trẻ (nhiều cột -> đặt min-width để không bẻ chữ) */
+.students-table-page table {
+  min-width: 1180px;
+}
+
+.students-table-page tbody td,
+.students-table-page thead th {
+  white-space: nowrap;
+}
+
+/* Giữ cột tình trạng sức khỏe & địa chỉ có thể xuống dòng nhẹ khi dài */
+.students-table-page tbody td:nth-child(7),
+.students-table-page tbody td:nth-child(9),
+.students-table-page tbody td:nth-child(10) {
+  white-space: normal;
+  min-width: 140px;
+}
+
+/* Badge xanh nhẹ cho chữ "Đang hoạt động" ở trang phụ huynh */
+.crud-admin-page .status-active {
+  display: inline-block;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background-color: #dcfce7;
+  color: #166534;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+

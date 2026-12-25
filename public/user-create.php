@@ -67,10 +67,12 @@ $departments = $conn->query(
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style-users.css">
+    <link rel="stylesheet" href="/assets/css/style-crud.css">
     <title>Thêm tài khoản</title>
 </head>
 <body>
-<div class="crud-admin-page">
+<div class="crud-admin-page users-page">
 <h2>THÊM TÀI KHOẢN NGƯỜI DÙNG</h2>
 
 <p><a href="/users.php">Quay lại danh sách tài khoản</a></p>
@@ -92,7 +94,7 @@ $departments = $conn->query(
     Mật khẩu:<br>
     <input type="password" name="password" id="password" required>
     <button type="button" onclick="togglePassword()">
-       👁 
+       ◡ 
     </button>
 </p>
 
@@ -106,7 +108,7 @@ function togglePassword() {
     const isHidden = password.type === 'password';
 
     password.type = isHidden ? 'text' : 'password';
-    button.textContent = isHidden ? '◡' : '👁';
+    button.textContent = isHidden ? '👁' : '◡';
 }
 </script>
 

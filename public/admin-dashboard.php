@@ -6,6 +6,23 @@ requireLogin();
 requireRole(['admin', 'manager']);
 
 $isAdmin = (($_SESSION['role_code'] ?? '') === 'admin');
+
+// Thống kê hồ sơ
+$statsStmt = $conn->query("
+    SELECT
+        COUNT(*) AS total_cases,
+        COALESCE(SUM(cs.code = 'SUPPLEMENT_REQUIRED'), 0) AS supplement_cases,
+        COALESCE(SUM(c.due_date < NOW() AND cs.is_final = 0), 0) AS overdue_cases
+    FROM cases c
+    INNER JOIN case_statuses cs ON c.status_id = cs.id
+");
+
+$caseStats = $statsStmt->fetch(PDO::FETCH_ASSOC);
+
+$totalCases = (int)($caseStats['total_cases'] ?? 0);
+$supplementCases = (int)($caseStats['supplement_cases'] ?? 0);
+$overdueCases = (int)($caseStats['overdue_cases'] ?? 0);
+
 $fullName = $_SESSION['full_name'] ?? '';
 $roleName = $_SESSION['role_name'] ?? '';
 ?>
@@ -329,6 +346,60 @@ body {
     color: #24476b;
     margin: 0 0 10px;
 }
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.stat-card {
+    display: block;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #263445;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, .04);
+}
+
+.stat-title {
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.stat-number {
+    margin: 10px 0 6px;
+    color: #263f60;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.stat-description {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.stat-card-overdue {
+    border-left: 4px solid #dc5555;
+}
+
+.stat-card-overdue .stat-number {
+    color: #dc5555;
+}
+
+.stat-card-overdue:hover {
+    background: #fff8f8;
+}
+
+@media (max-width: 768px) {
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+}
 </style>
 </head>
 
@@ -452,13 +523,35 @@ body {
         </p>
     </div>
 
-    <div class="home-guide">
-        <h3>Hướng dẫn sử dụng</h3>
-        <p>
-            Vui lòng chọn chức năng cần thực hiện tại thanh menu bên trái
-            để bắt đầu quản lý các nghiệp vụ của hệ thống.
-        </p>
+    <div class="dashboard-stats">
+        <div class="stat-card">
+            <div class="stat-title">Tổng số hồ sơ</div>
+            <div class="stat-number">
+                <?= number_format($totalCases) ?>
+            </div>
+            <div class="stat-description">Tất cả hồ sơ đã tiếp nhận</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-title">Hồ sơ yêu cầu bổ sung</div>
+            <div class="stat-number">
+                <?= number_format($supplementCases) ?>
+            </div>
+            <div class="stat-description">Hồ sơ đang chờ bổ sung thông tin</div>
+        </div>
+
+        <a class="stat-card stat-card-overdue"
+   href="/cases.php?overdue=1"
+   target="_blank"
+   rel="noopener noreferrer">
+            <div class="stat-title">Hồ sơ quá hạn</div>
+            <div class="stat-number">
+                <?= number_format($overdueCases) ?>
+            </div>
+            <div class="stat-description">Nhấn để xem danh sách hồ sơ quá hạn</div>
+        </a>
     </div>
+
 </section>
 
         <iframe

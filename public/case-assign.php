@@ -105,7 +105,8 @@ $employees = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <head>
 <meta charset="UTF-8">
 <link rel="stylesheet" href="assets/css/style.css">
-
+<link rel="stylesheet" href="assets/css/style-cases.css">
+<link rel="stylesheet" href="/assets/css/style-workflow.css">
 <title>Phân công hồ sơ</title>
 
 </head>
