@@ -1,6 +1,5 @@
 # Thông tin kết nối và mật khẩu
 .env.*
-config/database.php
 
 # Dữ liệu tải lên
 upload/*

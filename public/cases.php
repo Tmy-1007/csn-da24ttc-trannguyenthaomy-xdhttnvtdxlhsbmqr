@@ -72,10 +72,10 @@ $cases = $stmt->fetchAll(PDO::FETCH_ASSOC);
         Xem tất cả hồ sơ
     </a>
 
-    <a href="<?= htmlspecialchars($dashboardUrl) ?>" class="back-to-home">
+    <a href="<?= htmlspecialchars($dashboardUrl) ?>" class="back-to-all">
         Quay lại trang chủ
     </a>
-</div>
+    </div>
     <?php else: ?>
     <h2>QUẢN LÝ HỒ SƠ NHẬP HỌC</h2>
     <?php endif; ?>

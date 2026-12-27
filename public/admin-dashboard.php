@@ -75,6 +75,18 @@ body {
     border-radius: 6px;
 }
 
+.mobile-menu-toggle {
+    display: none;
+    background: #405d80;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 18px;
+    cursor: pointer;
+    margin-bottom: 12px;
+}
+
 .layout {
     display: flex;
     min-height: calc(100vh - 76px);
@@ -91,6 +103,7 @@ body {
 .sidebar-heading {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 6px;
     padding: 10px 12px;
     margin-bottom: 10px;
@@ -119,14 +132,13 @@ body {
 }
 
 .sidebar.collapsed .sidebar-heading {
-    justify-content: center;
-    padding: 8px 0;
-}
+        justify-content: space-between;
+    }
 
 .sidebar.collapsed .sidebar-heading span,
 .sidebar.collapsed #sidebarMenu {
-    display: none;
-}
+        display: block;
+    }
 
 .sidebar-title {
     font-size: 13px;
@@ -190,17 +202,11 @@ body {
     border-radius: 10px;
 }
 
-.menu-toggle {
-    display: block;
-    background: #405d80;
-    color: white;
-    border: none;
-    padding: 8px 12px;
-    border-radius: 5px;
-    font-size: 18px;
-}
-
 @media (max-width: 768px) {
+    .mobile-menu-toggle {
+    display: block;
+    }
+
     .topbar {
         padding: 12px;
         height: auto;
@@ -213,11 +219,6 @@ body {
     .topbar a {
         font-size: 13px;
         padding: 8px 10px;
-    }
-
-    .menu-toggle {
-        display: block;
-        margin-bottom: 12px;
     }
 
     .layout {
@@ -243,15 +244,15 @@ body {
     font-weight: bold;
 }
 
-.sidebar-heading button {
-    border: none;
-    background: transparent;
-    color: #263f60;
-    padding: 2px 5px;
-    font-size: 16px;
-    cursor: pointer;
-    border-radius: 4px;
-}
+    .sidebar-heading button {
+        border: none;
+        background: transparent;
+        color: #263f60;
+        padding: 2px 5px;
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 4px;
+    }
 
     .sidebar.show {
         display: block;
@@ -417,15 +418,11 @@ body {
 <div class="layout">
 
     <aside class="sidebar" id="sidebar">
+        <div class="sidebar-heading">
+        <span>MENU</span>
+        </div>
 
-    <div class="sidebar-heading">
-    <span>MENU            </span>
-    <button type="button" onclick="toggleSidebar()" id="sidebarToggle">
-        ☰
-    </button>
-</div>
-
-<div id="sidebarMenu">
+    <div id="sidebarMenu">
 
         <button class="menu-item active" onclick="showHome(this)">
             🏠 Trang chủ
@@ -488,6 +485,9 @@ body {
     </aside>
 
     <main class="main-content">
+        <button type="button" class="mobile-menu-toggle" onclick="toggleSidebar()">
+            ☰ Menu
+        </button>
         <section class="welcome" id="homeContent">
     <div class="home-header">
         <div class="home-school-name">TRƯỜNG MẦM NON</div>
@@ -594,7 +594,13 @@ function setActive(button) {
 }
 
 function toggleSidebar() {
-    document.getElementById('sidebar').classList.toggle('collapsed');
+    const sidebar = document.getElementById('sidebar');
+
+    if (window.innerWidth <= 768) {
+        sidebar.classList.toggle('show');
+    } else {
+        sidebar.classList.toggle('collapsed');
+    }
 }
 
 function toggleSubmenu() {
