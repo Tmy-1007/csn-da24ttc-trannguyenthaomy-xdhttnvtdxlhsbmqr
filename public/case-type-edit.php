@@ -111,7 +111,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <textarea name="description" maxlength="255"
                   rows="3"><?= htmlspecialchars($caseType['description'] ?? '') ?></textarea>
 
-        <label>Thời hạn xử lý dự kiến (ngày) *</label>
+        <label>Thời hạn xử lý dự kiến (giây) *</label>
         <input type="number" name="expected_days" min="1"
                value="<?= (int)$caseType['expected_days'] ?>"
                required>

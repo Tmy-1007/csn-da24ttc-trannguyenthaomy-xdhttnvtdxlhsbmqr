@@ -12,3 +12,7 @@ Thumbs.db
 
 # Thư viện Composer
 /vendor/
+# Environment secrets
+.env
+.env.*
+!.env.example

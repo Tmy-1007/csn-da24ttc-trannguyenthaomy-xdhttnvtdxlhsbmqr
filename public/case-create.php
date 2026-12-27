@@ -237,7 +237,7 @@ try {
 
                     $receivedAt = new DateTime('now', new DateTimeZone('Asia/Ho_Chi_Minh'));
                     $dueDate = clone $receivedAt;
-                    $dueDate->modify('+' . (int)$validType['expected_days'] . ' days');
+                    $dueDate->modify('+' . (int)$validType['expected_days'] . ' seconds');
                     $receivedAtValue = $receivedAt->format('Y-m-d H:i:s');
                     $dueDateValue = $dueDate->format('Y-m-d H:i:s');
                     $caseCode = 'HS' . date('YmdHis') . random_int(1000, 9999);
@@ -374,7 +374,7 @@ if (!$selectedApplicant && $applicantId > 0 && !$showNewApplicant) {
     <h3>3. Thông tin hồ sơ đăng ký nhập học</h3>
     <label>Loại hồ sơ <span class="required">*</span></label>
     <select name="case_type_id" required><option value="">-- Chọn loại hồ sơ --</option>
-        <?php foreach ($caseTypes as $type): ?><option value="<?= (int)$type['id'] ?>" <?= $caseTypeId === (int)$type['id'] ? 'selected' : '' ?>><?= e($type['name']) ?> (Dự kiến <?= (int)$type['expected_days'] ?> ngày)</option><?php endforeach; ?>
+        <?php foreach ($caseTypes as $type): ?><option value="<?= (int)$type['id'] ?>" <?= $caseTypeId === (int)$type['id'] ? 'selected' : '' ?>><?= e($type['name']) ?> (Dự kiến <?= (int)$type['expected_days'] ?> giây)</option><?php endforeach; ?>
     </select>
     <label>Nội dung đăng ký / Ghi chú <span class="required">*</span></label>
     <textarea name="content" required placeholder="Nhập nội dung đăng ký nhập học hoặc ghi chú tiếp nhận hồ sơ..."><?= e($content) ?></textarea>
@@ -486,7 +486,7 @@ if (!$selectedApplicant && $applicantId > 0 && !$showNewApplicant) {
     <h3>3. Thông tin hồ sơ đăng ký nhập học</h3>
     <label>Loại hồ sơ <span class="required">*</span></label>
     <select name="case_type_id" required><option value="">-- Chọn loại hồ sơ --</option>
-        <?php foreach ($caseTypes as $type): ?><option value="<?= (int)$type['id'] ?>" <?= $caseTypeId === (int)$type['id'] ? 'selected' : '' ?>><?= e($type['name']) ?> (Dự kiến <?= (int)$type['expected_days'] ?> ngày)</option><?php endforeach; ?>
+        <?php foreach ($caseTypes as $type): ?><option value="<?= (int)$type['id'] ?>" <?= $caseTypeId === (int)$type['id'] ? 'selected' : '' ?>><?= e($type['name']) ?> (Dự kiến <?= (int)$type['expected_days'] ?> giây)</option><?php endforeach; ?>
     </select>
     <label>Nội dung đăng ký / Ghi chú <span class="required">*</span></label>
     <textarea name="content" required placeholder="Nhập nội dung đăng ký nhập học hoặc ghi chú tiếp nhận hồ sơ..."><?= e($content) ?></textarea>

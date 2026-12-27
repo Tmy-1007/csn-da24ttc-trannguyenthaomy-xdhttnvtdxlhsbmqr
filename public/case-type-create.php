@@ -135,7 +135,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <textarea name="description" maxlength="255"
                   rows="3" placeholder="Nhập mô tả"></textarea>
 
-        <label>Thời hạn xử lý dự kiến (ngày) *</label>
+        <label>Thời hạn xử lý dự kiến (giây) *</label>
         <input type="number" name="expected_days"
                min="1" required>
 

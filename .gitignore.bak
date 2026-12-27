@@ -1,0 +1,14 @@
+# Thông tin kết nối và mật khẩu
+.env.*
+
+# Dữ liệu tải lên
+upload/*
+!upload/.gitkeep
+
+# File tạm và nhật ký
+*.log
+.DS_Store
+Thumbs.db
+
+# Thư viện Composer
+/vendor/

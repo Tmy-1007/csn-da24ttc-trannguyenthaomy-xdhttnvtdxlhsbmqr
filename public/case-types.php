@@ -106,7 +106,7 @@ $caseTypes = $stmt->fetchAll(PDO::FETCH_ASSOC);
         </p>
 
         <p>
-            <label>Thời hạn xử lý (ngày):</label><br>
+            <label>Thời hạn xử lý (giây):</label><br>
             <input type="number" name="expected_days" min="1" required>
         </p>
 
@@ -121,7 +121,7 @@ $caseTypes = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <th>Mã loại hồ sơ</th>
                 <th>Tên loại hồ sơ</th>
                 <th>Mô tả</th>
-                <th>Thời hạn xử lý (ngày)</th>
+                <th>Thời hạn xử lý (giây)</th>
                 <th>Trạng thái</th>
                 <th>Thao tác</th>
             </tr>
